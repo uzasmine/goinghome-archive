@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>독일어 하루 60분</title>
-<meta name="claude:search" content="A daily one-hour German study app for Korean speakers. Vocabulary cards come back on a spaced-repetition schedule based on the Ebbinghaus forgetting curve, and there are drills for listening dictation, reading, grammar, writing and speaking. A timetable splits the hour into blocks with a timer, and the app tracks progress. It works like a flashcard app combined with a language course.">
+<meta name="claude:search" content="A daily one-hour German study app for Korean speakers at upper-intermediate (B2) level. Vocabulary cards come back on a spaced-repetition schedule based on the Ebbinghaus forgetting curve, and there are drills for listening dictation, reading, grammar, writing and speaking. A timetable splits the hour into blocks with a timer, and the app tracks progress. It works like a flashcard app combined with a language course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -139,7 +139,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap band" style="padding-block:0">
-  <h1>Deutsch, jeden Tag<small>망각곡선으로 외우고, 듣고·읽고·쓰고·말하는 하루 60분 독일어</small></h1>
+  <h1>Deutsch, jeden Tag<small>B2 · 망각곡선으로 외우고, 듣고·읽고·쓰고·말하는 하루 60분 독일어</small></h1>
   <div class="kpis">
     <div class="kpi"><b id="k-min">0<em>/60</em></b><span>오늘 공부한 분</span></div>
     <div class="kpi"><b id="k-due">0</b><span>오늘 복습할 단어</span></div>
@@ -257,7 +257,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 
 <section class="view band" id="v-schreiben"><div class="wrap">
   <h2>쓰기</h2>
-  <p class="sub">먼저 짧은 문장 번역 5개로 손을 풀고, 오늘의 주제로 4~6문장을 써 보세요.</p>
+  <p class="sub">먼저 문장 번역 5개로 손을 풀고, 오늘의 주제로 120~180단어를 써 보세요. 연결어와 접속법을 적극적으로 써 보세요.</p>
   <div class="grid2">
     <div class="card" id="tr"></div>
     <div class="panel" id="wr"></div>
@@ -266,7 +266,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 
 <section class="view band" id="v-sprechen"><div class="wrap">
   <h2>말하기</h2>
-  <p class="sub">쉐도잉: 문장을 듣고 바로 따라 말하세요. 그다음 오늘의 질문에 45초 동안 독일어로 대답해 보세요.</p>
+  <p class="sub">쉐도잉: 문장을 듣고 바로 따라 말하세요. 그다음 오늘의 토론 질문에 90초 동안 의견, 근거, 예시를 넣어 대답해 보세요.</p>
   <div class="grid2">
     <div class="card" id="sh"></div>
     <div class="panel" id="qa"></div>
@@ -279,189 +279,182 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 <script>
 {
 /* ---------- DATA ---------- */
-const WORDS_RAW=`der Tag|날, 하루|Ich wünsche dir einen schönen Tag.|좋은 하루 보내.
-die Woche|주, 일주일|Die Woche hat sieben Tage.|일주일은 7일이다.
-das Jahr|해, 년|Ich lerne seit einem Jahr Deutsch.|나는 1년째 독일어를 배우고 있다.
-der Morgen|아침|Am Morgen trinke ich Kaffee.|아침에 나는 커피를 마신다.
-der Abend|저녁|Am Abend lese ich ein Buch.|저녁에 나는 책을 읽는다.
-die Nacht|밤|Gute Nacht und schlaf gut!|잘 자, 푹 자!
-heute|오늘|Heute ist Montag.|오늘은 월요일이다.
-morgen|내일|Morgen habe ich frei.|내일 나는 쉰다.
-gestern|어제|Gestern war ich sehr müde.|어제 나는 무척 피곤했다.
-jetzt|지금|Ich habe jetzt keine Zeit.|나는 지금 시간이 없다.
-immer|항상|Er kommt immer zu spät.|그는 항상 늦게 온다.
-oft|자주|Wir gehen oft spazieren.|우리는 자주 산책한다.
-manchmal|가끔|Manchmal koche ich selbst.|가끔 나는 직접 요리한다.
-nie|결코 ~않다|Ich trinke nie Alkohol.|나는 술을 전혀 마시지 않는다.
-die Zeit|시간|Hast du heute Zeit?|오늘 시간 있어?
-die Uhr|시계, ~시|Es ist acht Uhr.|8시다.
-die Familie|가족|Meine Familie wohnt in Busan.|우리 가족은 부산에 산다.
-die Mutter|어머니|Meine Mutter kocht sehr gut.|우리 어머니는 요리를 아주 잘하신다.
-der Vater|아버지|Mein Vater arbeitet bei einer Bank.|아버지는 은행에서 일하신다.
-die Eltern|부모님 (복수)|Meine Eltern sind Lehrer.|부모님은 선생님이다.
-der Bruder|남자 형제|Ich habe einen Bruder.|나는 남자 형제가 한 명 있다.
-die Schwester|여자 형제|Meine Schwester ist älter als ich.|언니(누나)는 나보다 나이가 많다.
-das Kind|아이|Das Kind spielt im Garten.|아이가 정원에서 논다.
-der Freund|친구(남), 남자친구|Mein Freund heißt Tom.|내 친구 이름은 톰이다.
-die Freundin|친구(여), 여자친구|Meine Freundin wohnt in Wien.|내 친구는 빈에 산다.
-der Mensch|사람, 인간|Er ist ein netter Mensch.|그는 친절한 사람이다.
-das Haus|집, 건물|Das Haus ist sehr alt.|그 집은 아주 오래되었다.
-die Wohnung|집(아파트 한 세대)|Meine Wohnung hat zwei Zimmer.|내 집은 방이 두 개다.
-das Zimmer|방|Das Zimmer ist hell und ruhig.|그 방은 밝고 조용하다.
-die Küche|부엌|Wir essen in der Küche.|우리는 부엌에서 먹는다.
-der Tisch|탁자, 책상|Das Buch liegt auf dem Tisch.|책이 탁자 위에 있다.
-der Stuhl|의자|Der Stuhl ist bequem.|그 의자는 편하다.
-das Fenster|창문|Mach bitte das Fenster auf.|창문 좀 열어 줘.
-die Tür|문|Die Tür ist zu.|문이 닫혀 있다.
-das Bett|침대|Ich gehe um elf Uhr ins Bett.|나는 11시에 잠자리에 든다.
-die Stadt|도시|Berlin ist eine große Stadt.|베를린은 큰 도시다.
-das Land|나라, 시골|Deutschland ist ein schönes Land.|독일은 아름다운 나라다.
-die Straße|거리, 길|Ich wohne in der Goethestraße.|나는 괴테 거리에 산다.
-der Bahnhof|기차역|Wo ist der Bahnhof?|기차역이 어디예요?
-der Zug|기차|Der Zug hat Verspätung.|기차가 연착이다.
-der Bus|버스|Ich fahre mit dem Bus zur Arbeit.|나는 버스를 타고 출근한다.
-das Auto|자동차|Das Auto ist neu.|그 차는 새것이다.
-das Fahrrad|자전거|Ich fahre gern Fahrrad.|나는 자전거 타는 걸 좋아한다.
-der Weg|길, 방법|Kennst du den Weg?|너 길 알아?
-die Schule|학교|Die Kinder gehen zur Schule.|아이들이 학교에 간다.
-die Arbeit|일, 직장|Die Arbeit macht mir Spaß.|일이 재미있다.
-der Beruf|직업|Was sind Sie von Beruf?|직업이 무엇입니까?
-das Geld|돈|Ich habe kein Geld dabei.|나는 돈을 안 가지고 왔다.
-das Essen|음식, 식사|Das Essen ist lecker.|음식이 맛있다.
-das Brot|빵|Wir kaufen frisches Brot.|우리는 신선한 빵을 산다.
-das Wasser|물|Ein Glas Wasser, bitte.|물 한 잔 주세요.
-der Kaffee|커피|Der Kaffee ist zu heiß.|커피가 너무 뜨겁다.
-die Milch|우유|Ich trinke Kaffee mit Milch.|나는 커피에 우유를 넣어 마신다.
-der Apfel|사과|Der Apfel ist rot.|사과가 빨갛다.
-das Fleisch|고기|Ich esse kein Fleisch.|나는 고기를 먹지 않는다.
-das Gemüse|채소|Gemüse ist gesund.|채소는 건강에 좋다.
-das Frühstück|아침 식사|Das Frühstück ist um sieben.|아침 식사는 7시다.
-das Wetter|날씨|Wie ist das Wetter heute?|오늘 날씨 어때?
-die Sonne|해, 태양|Die Sonne scheint.|해가 비친다.
-der Regen|비|Bei Regen bleibe ich zu Hause.|비가 오면 나는 집에 있는다.
-kalt|추운, 차가운|Im Winter ist es kalt.|겨울에는 춥다.
-warm|따뜻한|Heute ist es warm.|오늘은 따뜻하다.
-das Buch|책|Das Buch ist spannend.|그 책은 흥미진진하다.
-die Sprache|언어|Deutsch ist eine schwere Sprache.|독일어는 어려운 언어다.
-die Frage|질문|Ich habe eine Frage.|질문이 하나 있어요.
-die Antwort|대답|Danke für die Antwort.|대답해 줘서 고마워.
-das Wort|단어, 말|Wie heißt das Wort auf Deutsch?|그 단어는 독일어로 뭐예요?
-der Arzt|의사(남)|Ich muss zum Arzt gehen.|나는 병원에 가야 한다.
-krank|아픈|Ich bin krank.|나는 아프다.
-gesund|건강한|Obst ist gesund.|과일은 건강에 좋다.
-müde|피곤한|Ich bin heute sehr müde.|나는 오늘 무척 피곤하다.
-glücklich|행복한|Sie ist sehr glücklich.|그녀는 무척 행복하다.
-groß|큰|Mein Bruder ist sehr groß.|우리 형은 키가 아주 크다.
-klein|작은|Die Wohnung ist klein.|그 집은 작다.
-neu|새로운|Ich habe ein neues Handy.|나는 새 휴대폰이 있다.
-alt|오래된, 나이 든|Wie alt bist du?|너 몇 살이야?
-schön|아름다운, 좋은|Das ist eine schöne Idee.|좋은 생각이다.
-gut|좋은, 잘|Das Essen schmeckt gut.|음식이 맛있다.
-schnell|빠른|Der Zug ist sehr schnell.|그 기차는 아주 빠르다.
-langsam|느린, 천천히|Sprechen Sie bitte langsam.|천천히 말씀해 주세요.
-teuer|비싼|Das ist mir zu teuer.|그건 나한테 너무 비싸다.
-billig|싼|Das T-Shirt ist billig.|그 티셔츠는 싸다.
-leicht|쉬운, 가벼운|Die Übung ist leicht.|그 연습문제는 쉽다.
-schwer|어려운, 무거운|Der Koffer ist schwer.|그 가방은 무겁다.
-sein|~이다, 있다|Ich bin Studentin.|나는 대학생이다.
-haben|가지고 있다|Wir haben einen Hund.|우리는 개를 키운다.
-machen|하다, 만들다|Was machst du am Wochenende?|주말에 뭐 해?
-gehen|가다|Ich gehe nach Hause.|나는 집에 간다.
-kommen|오다|Woher kommst du?|어디서 왔어?
-fahren|(타고) 가다|Wir fahren nach München.|우리는 뮌헨에 간다.
-wohnen|살다, 거주하다|Ich wohne in Seoul.|나는 서울에 산다.
-arbeiten|일하다|Sie arbeitet in einem Café.|그녀는 카페에서 일한다.
-lernen|배우다, 공부하다|Ich lerne jeden Tag Deutsch.|나는 매일 독일어를 공부한다.
-sprechen|말하다|Sprichst du Englisch?|너 영어 할 줄 알아?
-sagen|말하다|Was hast du gesagt?|뭐라고 했어?
-fragen|묻다|Darf ich etwas fragen?|뭐 하나 물어봐도 될까요?
-verstehen|이해하다|Ich verstehe das nicht.|나는 그걸 이해하지 못한다.
-wissen|(사실을) 알다|Ich weiß es nicht.|나는 그걸 모른다.
-kennen|(경험으로) 알다|Kennst du Anna?|너 안나 알아?
-essen|먹다|Was isst du gern?|뭘 즐겨 먹어?
-trinken|마시다|Ich trinke gern Tee.|나는 차를 즐겨 마신다.
-schlafen|자다|Das Baby schläft.|아기가 자고 있다.
-kaufen|사다|Ich kaufe ein Geschenk.|나는 선물을 산다.
-brauchen|필요하다|Ich brauche Hilfe.|도움이 필요해요.
-suchen|찾다|Ich suche meinen Schlüssel.|나는 열쇠를 찾고 있다.
-finden|찾아내다, ~라고 생각하다|Ich finde den Film gut.|나는 그 영화가 좋다고 생각한다.
-sehen|보다|Siehst du das Haus dort?|저기 저 집 보여?
-hören|듣다|Ich höre gern Musik.|나는 음악 듣기를 좋아한다.
-lesen|읽다|Er liest die Zeitung.|그는 신문을 읽는다.
-schreiben|쓰다|Ich schreibe eine E-Mail.|나는 이메일을 쓴다.
-spielen|놀다, (경기·악기를) 하다|Wir spielen Fußball.|우리는 축구를 한다.
-warten|기다리다|Ich warte auf den Bus.|나는 버스를 기다린다.
-helfen|돕다|Kannst du mir helfen?|나 좀 도와줄 수 있어?
-bezahlen|지불하다|Kann ich mit Karte bezahlen?|카드로 계산할 수 있나요?
-aufstehen|일어나다|Ich stehe um sieben Uhr auf.|나는 7시에 일어난다.
-einkaufen|장보다|Am Samstag kaufe ich ein.|토요일에 나는 장을 본다.
-anrufen|전화하다|Ich rufe dich morgen an.|내일 너한테 전화할게.
-gefallen|마음에 들다|Die Stadt gefällt mir.|그 도시가 마음에 든다.
-mögen|좋아하다|Ich mag Musik.|나는 음악을 좋아한다.
-können|~할 수 있다|Ich kann gut schwimmen.|나는 수영을 잘한다.
-müssen|~해야 한다|Ich muss heute arbeiten.|나는 오늘 일해야 한다.
-wollen|~하려 하다, 원하다|Wir wollen ins Kino gehen.|우리는 영화관에 가려고 한다.
-dürfen|~해도 된다|Darf ich hier sitzen?|여기 앉아도 될까요?
-vielleicht|아마도|Vielleicht komme ich später.|아마 나중에 갈게.
-zusammen|함께|Wir kochen zusammen.|우리는 함께 요리한다.
-leider|유감스럽게도|Leider habe ich keine Zeit.|아쉽게도 시간이 없어.
-gern|기꺼이, 즐겨|Ich koche gern.|나는 요리하는 걸 좋아한다.
-Entschuldigung|실례합니다, 죄송합니다|Entschuldigung, wo ist die Toilette?|실례합니다, 화장실이 어디예요?
-Danke schön|정말 고마워요|Danke schön für die Hilfe!|도와줘서 정말 고마워요!
-Wie geht's?|어떻게 지내?|Hallo Anna, wie geht's?|안녕 안나, 어떻게 지내?`;
+const WORDS_RAW=`die Voraussetzung|전제 조건|Gute Deutschkenntnisse sind eine Voraussetzung für die Stelle.|독일어 실력은 그 자리의 전제 조건이다.
+die Herausforderung|도전, 난관|Der Umzug ins Ausland war eine große Herausforderung.|해외 이사는 큰 도전이었다.
+die Auswirkung|영향, 파급 효과|Die Digitalisierung hat große Auswirkungen auf den Arbeitsmarkt.|디지털화는 노동 시장에 큰 영향을 미친다.
+der Zusammenhang|연관, 맥락|In diesem Zusammenhang möchte ich noch etwas ergänzen.|이와 관련해 덧붙이고 싶은 게 있습니다.
+die Maßnahme|조치|Die Regierung hat neue Maßnahmen ergriffen.|정부는 새로운 조치를 취했다.
+die Entscheidung|결정|Wir müssen bis Freitag eine Entscheidung treffen.|우리는 금요일까지 결정을 내려야 한다.
+der Vorschlag|제안|Darf ich einen Vorschlag machen?|제안 하나 해도 될까요?
+die Bedingung|조건|Unter einer Bedingung stimme ich zu.|한 가지 조건하에 동의합니다.
+die Ursache|원인|Die Ursache des Problems ist noch unklar.|문제의 원인은 아직 불분명하다.
+die Folge|결과|Die Entscheidung hatte schwerwiegende Folgen.|그 결정은 심각한 결과를 가져왔다.
+der Vorteil|장점|Ein Vorteil des Homeoffice ist die Flexibilität.|재택근무의 장점은 유연성이다.
+der Nachteil|단점|Jede Lösung hat Vor- und Nachteile.|모든 해결책에는 장단점이 있다.
+die Umwelt|환경|Wir sollten mehr für die Umwelt tun.|우리는 환경을 위해 더 많은 일을 해야 한다.
+der Verbrauch|소비(량)|Der Energieverbrauch ist im Winter deutlich gestiegen.|겨울에 에너지 소비가 뚜렷이 늘었다.
+die Gesellschaft|사회; 회사|Unsere Gesellschaft wird immer älter.|우리 사회는 점점 고령화되고 있다.
+die Bevölkerung|인구, 주민|Ein Großteil der Bevölkerung lebt in Städten.|인구의 대부분이 도시에 산다.
+die Wirtschaft|경제|Die Wirtschaft erholt sich nur langsam.|경제는 천천히 회복되고 있다.
+die Ausbildung|직업 교육, 양성|Sie macht eine Ausbildung zur Pflegefachkraft.|그녀는 간호 전문 인력 직업 교육을 받고 있다.
+die Bewerbung|지원(서)|Ich habe meine Bewerbung gestern abgeschickt.|나는 어제 지원서를 보냈다.
+das Vorstellungsgespräch|면접|Morgen habe ich ein Vorstellungsgespräch.|내일 면접이 있다.
+der Arbeitgeber|고용주|Mein Arbeitgeber bietet flexible Arbeitszeiten an.|내 고용주는 유연 근무제를 제공한다.
+die Erfahrung|경험|Ich habe bereits Erfahrung im Kundenservice gesammelt.|나는 이미 고객 서비스 경험을 쌓았다.
+die Fähigkeit|능력|Teamfähigkeit ist heute in fast jedem Beruf gefragt.|팀워크 능력은 오늘날 거의 모든 직업에서 요구된다.
+die Verantwortung|책임|Sie übernimmt die Verantwortung für das Projekt.|그녀가 그 프로젝트의 책임을 맡는다.
+das Gehalt|급여|Über das Gehalt können wir noch verhandeln.|급여는 아직 협상할 수 있습니다.
+die Kündigung|해고, (계약) 해지|Die Kündigung muss schriftlich erfolgen.|해지는 서면으로 해야 한다.
+der Vertrag|계약(서)|Bitte lesen Sie den Vertrag sorgfältig durch.|계약서를 꼼꼼히 읽어 주세요.
+die Beschwerde|항의, 불만 제기|Ich möchte eine Beschwerde einreichen.|항의를 접수하고 싶습니다.
+die Erwartung|기대|Das Hotel hat unsere Erwartungen nicht erfüllt.|그 호텔은 우리의 기대에 미치지 못했다.
+der Standpunkt|입장, 관점|Ich kann Ihren Standpunkt gut nachvollziehen.|당신의 입장을 충분히 이해할 수 있습니다.
+das Vorurteil|편견|Vorurteile entstehen oft aus Unwissenheit.|편견은 종종 무지에서 생긴다.
+die Gleichberechtigung|(남녀) 평등|Von echter Gleichberechtigung sind wir noch weit entfernt.|우리는 진정한 평등과 아직 거리가 멀다.
+die Nachhaltigkeit|지속 가능성|Viele Firmen werben heute mit Nachhaltigkeit.|오늘날 많은 회사가 지속 가능성을 내세워 광고한다.
+der Fortschritt|진보, 발전|Die Medizin hat enorme Fortschritte gemacht.|의학은 엄청난 발전을 이뤘다.
+die Untersuchung|조사, 연구; 검사|Laut einer Untersuchung schlafen viele Menschen zu wenig.|한 조사에 따르면 많은 사람이 잠을 너무 적게 잔다.
+der Anteil|비율, 몫|Der Anteil der Frauen in Führungspositionen ist gestiegen.|관리직에서 여성의 비율이 늘었다.
+die Zunahme|증가|Es gibt eine deutliche Zunahme an Online-Bestellungen.|온라인 주문이 뚜렷하게 증가했다.
+der Rückgang|감소|Experten rechnen mit einem Rückgang der Preise.|전문가들은 가격이 하락할 것으로 예상한다.
+der Aufwand|수고, 들이는 비용|Der Aufwand lohnt sich nicht.|그만큼 수고할 가치가 없다.
+die Gelegenheit|기회|Ich nutze jede Gelegenheit, Deutsch zu sprechen.|나는 독일어를 말할 기회를 모두 활용한다.
+die Absicht|의도|Das war wirklich nicht meine Absicht.|그건 정말 내 의도가 아니었다.
+der Eindruck|인상|Ich habe den Eindruck, dass er unzufrieden ist.|그가 불만스러워하는 것 같은 인상을 받는다.
+die Hinsicht|측면, 관점|In dieser Hinsicht hast du völlig recht.|그 점에서는 네 말이 완전히 맞다.
+der Umgang|다루는 법; 교류|Der Umgang mit Stress will gelernt sein.|스트레스를 다루는 법은 배워야 한다.
+das Verhältnis|관계; 비율|Ich habe ein gutes Verhältnis zu meinen Kollegen.|나는 동료들과 관계가 좋다.
+die Behörde|관청|Bei der Behörde muss man oft lange warten.|관청에서는 종종 오래 기다려야 한다.
+der Antrag|신청(서)|Ich habe einen Antrag auf Verlängerung gestellt.|나는 연장 신청을 했다.
+die Genehmigung|허가|Dafür braucht man eine offizielle Genehmigung.|그것을 하려면 공식 허가가 필요하다.
+die Gebühr|수수료, 요금|Für den neuen Ausweis fällt eine Gebühr an.|새 신분증 발급에는 수수료가 든다.
+die Nebenkosten|관리비 (복수)|Die Nebenkosten sind in der Miete nicht enthalten.|관리비는 월세에 포함되어 있지 않다.
+der Termin|약속, 예약 일정|Ich muss den Termin leider verschieben.|아쉽게도 약속을 미뤄야 합니다.
+der Wettbewerb|경쟁; 대회|Der Wettbewerb auf dem Arbeitsmarkt ist hart.|노동 시장의 경쟁은 치열하다.
+die Einstellung|태도, 사고방식; 채용|Ihre positive Einstellung hat mich beeindruckt.|그녀의 긍정적인 태도가 인상 깊었다.
+die Vereinbarung|합의, 약정|Wir haben eine mündliche Vereinbarung getroffen.|우리는 구두로 합의했다.
+die Lösung|해결책|Wir müssen gemeinsam eine Lösung finden.|우리는 함께 해결책을 찾아야 한다.
+sich bewerben um|~에 지원하다|Ich bewerbe mich um eine Stelle als Ingenieurin.|나는 엔지니어 자리에 지원한다.
+sich beschweren über|~에 대해 항의하다|Die Nachbarn beschweren sich über den Lärm.|이웃들이 소음에 대해 항의한다.
+sich verlassen auf|~을 믿고 의지하다|Auf ihn kann man sich immer verlassen.|그는 언제나 믿을 수 있다.
+sich kümmern um|~을 돌보다, 처리하다|Wer kümmert sich um die Kinder, wenn du verreist?|네가 여행 가면 누가 아이들을 돌봐?
+sich gewöhnen an|~에 익숙해지다|Ich habe mich inzwischen an das Wetter gewöhnt.|이제는 날씨에 익숙해졌다.
+sich beschäftigen mit|~을 다루다, ~에 몰두하다|Der Artikel beschäftigt sich mit dem Klimawandel.|그 기사는 기후 변화를 다룬다.
+sich auseinandersetzen mit|~와 깊이 씨름하다|Man sollte sich kritisch mit den Quellen auseinandersetzen.|출처를 비판적으로 따져 보아야 한다.
+abhängen von|~에 달려 있다|Ob wir fahren, hängt vom Wetter ab.|우리가 갈지는 날씨에 달려 있다.
+beitragen zu|~에 기여하다|Jeder kann zum Umweltschutz beitragen.|누구나 환경 보호에 기여할 수 있다.
+verzichten auf|~을 포기하다, 없이 지내다|Ich verzichte seit einem Monat auf Zucker.|나는 한 달째 설탕을 끊고 있다.
+teilnehmen an|~에 참가하다|Sie nimmt an einem Workshop teil.|그녀는 워크숍에 참가한다.
+sich entscheiden für|~로 결정하다|Ich habe mich für das günstigere Angebot entschieden.|나는 더 저렴한 제안으로 결정했다.
+nachdenken über|~에 대해 곰곰이 생각하다|Darüber muss ich noch nachdenken.|그건 좀 더 생각해 봐야겠다.
+sich einsetzen für|~을 위해 힘쓰다|Sie setzt sich für die Rechte von Geflüchteten ein.|그녀는 난민의 권리를 위해 힘쓴다.
+überzeugen|설득하다, 확신시키다|Seine Argumente haben mich nicht überzeugt.|그의 논거는 나를 설득하지 못했다.
+berücksichtigen|고려하다|Dabei müssen wir alle Faktoren berücksichtigen.|이때 모든 요인을 고려해야 한다.
+erreichen|달성하다, 연락이 닿다|Wir haben unser Ziel früher als geplant erreicht.|우리는 계획보다 일찍 목표를 달성했다.
+vermeiden|피하다|Ich versuche, unnötige Fehler zu vermeiden.|나는 불필요한 실수를 피하려고 한다.
+erfordern|필요로 하다|Diese Arbeit erfordert viel Geduld.|이 일은 많은 인내를 필요로 한다.
+ermöglichen|가능하게 하다|Das Stipendium ermöglicht mir ein Studium im Ausland.|장학금 덕분에 해외 유학이 가능하다.
+behaupten|주장하다|Er behauptet, nichts davon gewusst zu haben.|그는 그 일을 전혀 몰랐다고 주장한다.
+bezweifeln|의심하다|Ich bezweifle, dass das stimmt.|그게 사실인지 의심스럽다.
+zustimmen|동의하다 (+3격)|Da kann ich Ihnen nur zustimmen.|그 점에는 전적으로 동의합니다.
+widersprechen|반박하다 (+3격)|Da muss ich Ihnen leider widersprechen.|그 점에는 유감스럽지만 반대해야겠습니다.
+vorschlagen|제안하다|Ich schlage vor, dass wir eine kurze Pause machen.|잠깐 쉬는 걸 제안합니다.
+zurückführen auf|~의 탓(원인)으로 보다|Der Erfolg ist auf gute Planung zurückzuführen.|그 성공은 좋은 계획 덕분이다.
+in Anspruch nehmen|이용하다, (시간을) 차지하다|Sie können unsere Beratung kostenlos in Anspruch nehmen.|저희 상담을 무료로 이용하실 수 있습니다.
+zur Verfügung stehen|이용할 수 있다, 응대할 수 있다|Für Rückfragen stehe ich Ihnen gern zur Verfügung.|추가 문의가 있으면 기꺼이 답해 드리겠습니다.
+in Frage kommen|고려 대상이 되다|Ein Umzug kommt für mich nicht in Frage.|이사는 나에게 고려 대상이 아니다.
+eine Rolle spielen|역할을 하다, 중요하다|Der Preis spielt dabei keine große Rolle.|이 경우 가격은 별로 중요하지 않다.
+Kritik üben an|~을 비판하다|Die Opposition übt scharfe Kritik an der Regierung.|야당은 정부를 날카롭게 비판한다.
+zuverlässig|믿을 만한|Sie ist eine äußerst zuverlässige Kollegin.|그녀는 매우 믿을 만한 동료다.
+anspruchsvoll|수준 높은, 까다로운|Die Aufgabe ist anspruchsvoll, aber machbar.|그 과제는 어렵지만 해낼 수 있다.
+umstritten|논란이 많은|Das Thema ist politisch sehr umstritten.|그 주제는 정치적으로 논란이 많다.
+erheblich|상당한|Die Kosten sind erheblich gestiegen.|비용이 상당히 올랐다.
+offensichtlich|분명히, 명백한|Offensichtlich hat er die E-Mail nicht gelesen.|그는 분명히 이메일을 읽지 않았다.
+vorübergehend|일시적인|Das Geschäft ist vorübergehend geschlossen.|그 가게는 일시적으로 문을 닫았다.
+ausreichend|충분한|Es gibt nicht ausreichend Kitaplätze.|어린이집 자리가 충분하지 않다.
+nachvollziehbar|이해할 수 있는, 납득이 가는|Ihre Reaktion ist durchaus nachvollziehbar.|당신의 반응은 충분히 이해가 됩니다.
+selbstständig|자립적인; 자영업의|Sie arbeitet seit Jahren selbstständig.|그녀는 몇 년째 자영업을 하고 있다.
+gründlich|철저한|Lesen Sie die Unterlagen gründlich durch.|서류를 철저히 읽어 보세요.
+vielfältig|다양한|Das kulturelle Angebot ist sehr vielfältig.|문화 프로그램이 매우 다양하다.
+vergeblich|헛된, 헛되이|Ich habe vergeblich auf eine Antwort gewartet.|나는 답장을 기다렸지만 헛수고였다.
+allerdings|다만, 물론|Das Hotel war schön, allerdings etwas teuer.|호텔은 좋았지만 다만 좀 비쌌다.
+dennoch|그럼에도 불구하고|Es regnete, dennoch gingen wir spazieren.|비가 왔지만 그래도 우리는 산책했다.
+zumindest|적어도|Zumindest hast du es versucht.|적어도 너는 시도는 했다.
+inzwischen|그사이에, 이제는|Inzwischen spreche ich fast fließend Deutsch.|이제 나는 독일어를 거의 유창하게 한다.
+ohnehin|어차피|Ich muss ohnehin in die Stadt.|어차피 나는 시내에 가야 한다.
+keineswegs|결코 ~않다|Das ist keineswegs selbstverständlich.|그건 결코 당연한 일이 아니다.
+hingegen|반면에|Er ist ruhig, seine Schwester hingegen ist sehr lebhaft.|그는 조용하지만 그의 여동생은 반면 매우 활발하다.
+infolgedessen|그 결과로|Es gab einen Unfall, infolgedessen kam es zu langen Staus.|사고가 나서 그 결과 긴 정체가 생겼다.
+je … desto|~할수록 더 ~하다|Je mehr ich übe, desto sicherer werde ich.|연습할수록 더 자신감이 생긴다.
+sowohl … als auch|~뿐만 아니라 ~도|Sie spricht sowohl Englisch als auch Französisch.|그녀는 영어도 프랑스어도 한다.
+weder … noch|~도 ~도 아니다|Ich habe weder Zeit noch Lust.|나는 시간도 의욕도 없다.
+zwar … aber|~하긴 하지만|Die Wohnung ist zwar klein, aber gemütlich.|그 집은 작긴 하지만 아늑하다.
+nicht nur … sondern auch|~뿐 아니라 ~도|Er ist nicht nur klug, sondern auch hilfsbereit.|그는 똑똑할 뿐 아니라 남을 잘 돕는다.
+obwohl|~에도 불구하고|Obwohl er krank war, ist er zur Arbeit gegangen.|그는 아팠는데도 출근했다.
+sodass|그래서 (결과)|Es regnete stark, sodass das Spiel abgesagt wurde.|비가 많이 와서 경기가 취소되었다.
+indem|~함으로써|Man lernt eine Sprache am besten, indem man sie spricht.|언어는 말해 봄으로써 가장 잘 배운다.
+nachdem|~한 후에|Nachdem ich gegessen hatte, ging ich spazieren.|나는 식사를 한 뒤 산책하러 갔다.
+falls|~할 경우에|Falls du Fragen hast, ruf mich einfach an.|질문이 있으면 그냥 전화해.
+damit|~하도록 (목적)|Ich spreche langsam, damit mich alle verstehen.|모두가 이해하도록 천천히 말한다.
+statt … zu|~하는 대신|Statt zu lernen, hat er den ganzen Tag gespielt.|그는 공부하는 대신 하루 종일 놀았다.
+meiner Ansicht nach|내 견해로는|Meiner Ansicht nach sollte das verboten werden.|내 생각에는 그것을 금지해야 한다.
+einerseits … andererseits|한편으로는 … 다른 한편으로는|Einerseits ist es praktisch, andererseits ist es teuer.|한편으로는 실용적이지만 다른 한편으로는 비싸다.
+im Großen und Ganzen|대체로|Im Großen und Ganzen bin ich zufrieden.|대체로 나는 만족한다.
+Das kommt darauf an.|그건 경우에 따라 다르다.|Ob ich mitkomme? Das kommt darauf an.|내가 같이 갈지? 그건 상황에 따라 달라.
+abschließend lässt sich sagen|결론적으로 말하자면|Abschließend lässt sich sagen, dass die Vorteile überwiegen.|결론적으로 장점이 더 크다고 할 수 있다.`;
 const WORDS=WORDS_RAW.split('\n').map(l=>l.split('|'));
 
-const LISTEN=[["Ich heiße Mina und komme aus Korea.","제 이름은 미나이고 한국에서 왔어요."],["Wie spät ist es?","지금 몇 시예요?"],["Ich hätte gern einen Kaffee, bitte.","커피 한 잔 주세요."],["Wo ist die nächste U-Bahn-Station?","가장 가까운 지하철역이 어디예요?"],["Können Sie das bitte wiederholen?","다시 한번 말씀해 주시겠어요?"],["Ich lerne seit drei Monaten Deutsch.","저는 석 달째 독일어를 배우고 있어요."],["Am Wochenende besuche ich meine Eltern.","주말에 부모님을 찾아뵈어요."],["Das Wetter ist heute sehr schön.","오늘 날씨가 아주 좋아요."],["Wir treffen uns um halb acht vor dem Kino.","7시 반에 영화관 앞에서 만나요."],["Ich habe Kopfschmerzen und bleibe zu Hause.","머리가 아파서 집에 있을래요."],["Was kostet das?","이거 얼마예요?"],["Der Zug nach Hamburg fährt von Gleis drei.","함부르크행 기차는 3번 승강장에서 출발해요."],["Ich möchte ein Zimmer für zwei Nächte reservieren.","방 하나를 2박 예약하고 싶어요."],["Meine Schwester arbeitet in einem Krankenhaus.","제 언니(누나)는 병원에서 일해요."],["Kannst du mir bitte das Salz geben?","소금 좀 건네줄래?"],["Ich stehe jeden Tag um sechs Uhr auf.","저는 매일 6시에 일어나요."],["Gestern habe ich einen interessanten Film gesehen.","어제 재미있는 영화를 봤어요."],["Wir sind letztes Jahr nach Spanien geflogen.","우리는 작년에 스페인에 비행기로 갔어요."],["Ich finde Deutsch schwer, aber schön.","독일어는 어렵지만 아름다운 것 같아요."],["Entschuldigung, ich habe Sie nicht verstanden.","죄송해요, 말씀을 못 알아들었어요."],["Darf ich hier fotografieren?","여기서 사진 찍어도 되나요?"],["Im Sommer fahre ich gern Fahrrad.","여름에 저는 자전거 타는 걸 좋아해요."],["Mein Handy ist kaputt.","제 휴대폰이 고장 났어요."],["Ich muss heute länger arbeiten.","오늘은 더 오래 일해야 해요."],["Haben Sie diese Jacke auch in Größe M?","이 재킷 M 사이즈도 있나요?"],["Die Bäckerei ist gleich um die Ecke.","빵집은 바로 모퉁이를 돌면 있어요."],["Ich trinke morgens nur einen Tee.","저는 아침에 차 한 잔만 마셔요."],["Wann beginnt der Deutschkurs?","독일어 수업은 언제 시작해요?"],["Ich freue mich auf die Ferien.","방학(휴가)이 기대돼요."],["Er wohnt seit zwei Jahren in Berlin.","그는 2년째 베를린에 살고 있어요."],["Kann ich mit Karte bezahlen?","카드로 계산해도 되나요?"],["Wie lange dauert die Fahrt?","가는 데 얼마나 걸려요?"],["Ich koche heute Abend für meine Freunde.","오늘 저녁에 친구들을 위해 요리해요."],["Das Museum ist montags geschlossen.","박물관은 월요일마다 문을 닫아요."],["Ich interessiere mich für Musik und Kunst.","저는 음악과 미술에 관심이 있어요."],["Wir müssen am nächsten Bahnhof umsteigen.","다음 역에서 갈아타야 해요."],["Mir ist kalt. Kannst du das Fenster zumachen?","추워요. 창문 좀 닫아 줄래요?"],["Ich habe keine Ahnung.","전혀 모르겠어요."],["Es tut mir leid, ich bin zu spät.","죄송해요, 제가 늦었어요."],["Bis morgen und noch einen schönen Abend!","내일 봐요, 좋은 저녁 보내세요!"]];
+const LISTEN=[["Wenn ich mehr Zeit hätte, würde ich öfter ins Theater gehen.","시간이 더 있다면 극장에 더 자주 갈 텐데."],["Die Bahn hat angekündigt, dass die Strecke wegen Bauarbeiten gesperrt wird.","철도청은 공사 때문에 노선이 폐쇄된다고 발표했다."],["Ich hätte gern gewusst, warum meine Bewerbung abgelehnt worden ist.","제 지원서가 왜 거절되었는지 알고 싶었습니다."],["Je länger ich in Deutschland lebe, desto besser verstehe ich die Kultur.","독일에 오래 살수록 문화를 더 잘 이해하게 된다."],["Trotz der hohen Mieten ziehen immer mehr Menschen in die Großstädte.","높은 월세에도 불구하고 점점 더 많은 사람이 대도시로 이사한다."],["Könnten Sie mir bitte erklären, wie ich den Antrag ausfüllen soll?","신청서를 어떻게 작성해야 하는지 설명해 주시겠어요?"],["Der Vertrag muss bis spätestens Ende des Monats unterschrieben werden.","계약서는 늦어도 이달 말까지 서명되어야 한다."],["Das ist genau der Punkt, über den wir gestern diskutiert haben.","그게 바로 우리가 어제 토론했던 점이다."],["Obwohl das Angebot verlockend war, habe ich mich dagegen entschieden.","제안이 솔깃했지만 나는 거절하기로 결정했다."],["Laut einer aktuellen Studie arbeiten viele Beschäftigte lieber von zu Hause aus.","최근 연구에 따르면 많은 직장인이 재택근무를 더 선호한다."],["Ich bin davon überzeugt, dass wir eine gemeinsame Lösung finden werden.","우리가 공동의 해결책을 찾을 거라고 확신합니다."],["Er behauptete, er habe von dem Problem nichts gewusst.","그는 그 문제에 대해 아무것도 몰랐다고 주장했다."],["Die Veranstaltung wurde aufgrund des schlechten Wetters abgesagt.","행사는 악천후로 인해 취소되었다."],["Sie hat sich um eine Stelle beworben, die genau zu ihr passt.","그녀는 자신에게 딱 맞는 자리에 지원했다."],["Man sollte nicht alles glauben, was in den sozialen Medien steht.","소셜 미디어에 있는 것을 다 믿어서는 안 된다."],["Nachdem wir alle Argumente abgewogen hatten, trafen wir eine Entscheidung.","모든 논거를 따져 본 후 우리는 결정을 내렸다."],["Es lässt sich nicht leugnen, dass der Klimawandel unser Leben verändert.","기후 변화가 우리 삶을 바꾸고 있다는 것은 부인할 수 없다."],["Falls Sie weitere Fragen haben, stehe ich Ihnen gern zur Verfügung.","더 궁금한 점이 있으시면 기꺼이 도와드리겠습니다."],["Ich muss mich erst an den neuen Arbeitsrhythmus gewöhnen.","나는 먼저 새로운 업무 리듬에 익숙해져야 한다."],["Hätte ich das früher gewusst, wäre ich nicht gekommen.","그걸 더 일찍 알았더라면 오지 않았을 텐데."],["Die Zahl der Fahrradfahrer in der Stadt hat in den letzten Jahren deutlich zugenommen.","최근 몇 년간 도시의 자전거 이용자 수가 뚜렷이 늘었다."],["Einerseits verdient man mehr, andererseits hat man weniger Freizeit.","한편으로는 돈을 더 벌지만, 다른 한편으로는 여가가 줄어든다."],["Wir haben uns darauf geeinigt, das Treffen auf nächste Woche zu verschieben.","우리는 회의를 다음 주로 미루기로 합의했다."],["Das neu eröffnete Museum zieht täglich Tausende von Besuchern an.","새로 문을 연 박물관에는 매일 수천 명의 방문객이 몰린다."],["Ich würde vorschlagen, dass wir zuerst die Kosten genau berechnen.","먼저 비용을 정확히 계산할 것을 제안하고 싶습니다."],["Viele Studierende sind darauf angewiesen, neben dem Studium zu jobben.","많은 대학생이 학업과 병행해 아르바이트를 해야만 한다."],["Er spricht nicht nur fließend Deutsch, sondern auch Japanisch.","그는 독일어뿐 아니라 일본어도 유창하게 한다."],["Die Wohnung, in der ich aufgewachsen bin, wurde inzwischen abgerissen.","내가 자란 집은 그사이 철거되었다."],["Statt sich zu beschweren, sollte man lieber konkrete Vorschläge machen.","불평하는 대신 구체적인 제안을 하는 것이 낫다."],["Es kommt darauf an, wie man die Zahlen interpretiert.","수치를 어떻게 해석하느냐에 달려 있다."],["Ich habe den Eindruck, dass das Thema in der Öffentlichkeit unterschätzt wird.","그 주제가 대중에게 과소평가되고 있다는 인상을 받는다."],["Während der Sitzung dürfen keine Fotos gemacht werden.","회의 중에는 사진을 찍으면 안 된다."],["Er ist so müde, dass er kaum die Augen offen halten kann.","그는 너무 피곤해서 눈을 거의 뜨고 있을 수가 없다."],["Damit die Kinder sicher zur Schule kommen, wurde eine neue Ampel gebaut.","아이들이 안전하게 등교하도록 새 신호등이 설치되었다."],["Meiner Meinung nach sollte der öffentliche Nahverkehr kostenlos sein.","내 생각에는 대중교통이 무료여야 한다."],["Die Ergebnisse der Umfrage werden nächste Woche veröffentlicht.","설문 결과는 다음 주에 발표된다."],["Ich kann mich nicht mehr daran erinnern, wo ich den Schlüssel hingelegt habe.","열쇠를 어디에 두었는지 더 이상 기억이 안 난다."],["Wer rechtzeitig bucht, bekommt die günstigsten Tickets.","제때 예약하는 사람이 가장 싼 표를 얻는다."],["Abgesehen von ein paar Kleinigkeiten verlief das Projekt reibungslos.","몇 가지 사소한 것을 제외하면 프로젝트는 순조롭게 진행되었다."],["Ich wäre Ihnen dankbar, wenn Sie mir die Unterlagen per E-Mail schicken könnten.","서류를 이메일로 보내 주시면 감사하겠습니다."]];
 
-const QUESTIONS=[["Wie heißt du und woher kommst du?","이름이 뭐고 어디서 왔어요?","Ich heiße Mina. Ich komme aus Südkorea, aus Seoul. Ich bin dreißig Jahre alt."],["Was machst du beruflich?","직업이 뭐예요?","Ich bin Designerin von Beruf. Ich arbeite in einer kleinen Firma. Die Arbeit ist interessant, aber manchmal stressig."],["Wo wohnst du? Wie ist deine Wohnung?","어디 살아요? 집은 어때요?","Ich wohne in Seoul. Meine Wohnung ist klein, aber hell. Sie hat ein Zimmer, eine Küche und ein Bad."],["Wie sieht dein Tag aus?","하루가 어떻게 흘러가요?","Ich stehe um sieben Uhr auf. Dann frühstücke ich und fahre zur Arbeit. Am Abend lerne ich Deutsch."],["Was machst du gern in deiner Freizeit?","여가 시간에 뭘 즐겨 해요?","In meiner Freizeit lese ich gern und gehe spazieren. Am Wochenende treffe ich oft Freunde."],["Was hast du am Wochenende gemacht?","주말에 뭐 했어요?","Am Samstag habe ich lange geschlafen. Danach bin ich ins Kino gegangen. Am Sonntag habe ich meine Eltern besucht."],["Was isst du gern?","뭘 즐겨 먹어요?","Ich esse gern Nudeln und Gemüse. Koreanisches Essen mag ich sehr, besonders Kimchi-Eintopf."],["Warum lernst du Deutsch?","왜 독일어를 배워요?","Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte. Außerdem finde ich die Sprache schön."],["Wie ist das Wetter heute?","오늘 날씨 어때요?","Heute ist es kalt und windig. Es regnet ein bisschen. Ich bleibe lieber zu Hause."],["Erzähl von deiner Familie.","가족 이야기를 해 주세요.","Meine Familie ist klein. Ich habe einen Bruder. Meine Eltern wohnen in Busan."],["Was ist deine Lieblingsstadt und warum?","가장 좋아하는 도시는 어디고 왜예요?","Meine Lieblingsstadt ist Busan, weil sie am Meer liegt. Das Essen dort ist auch sehr gut."],["Wie fährst du zur Arbeit oder zur Uni?","직장이나 학교에 어떻게 가요?","Ich fahre mit der U-Bahn. Die Fahrt dauert ungefähr dreißig Minuten. In der U-Bahn höre ich Musik."],["Was machst du im Urlaub am liebsten?","휴가 때 뭘 제일 좋아해요?","Im Urlaub reise ich am liebsten. Ich besuche gern Museen und probiere neues Essen."],["Was hast du gestern gegessen?","어제 뭘 먹었어요?","Gestern habe ich zum Mittag Reis mit Gemüse gegessen. Am Abend habe ich Pizza bestellt."],["Welche Pläne hast du für morgen?","내일 무슨 계획이 있어요?","Morgen muss ich arbeiten. Danach will ich Sport machen und früh ins Bett gehen."],["Was kaufst du im Supermarkt?","슈퍼마켓에서 뭘 사요?","Ich kaufe meistens Obst, Brot, Milch und Eier. Manchmal kaufe ich auch Schokolade."]];
+const QUESTIONS=[["Sollte das Homeoffice ein gesetzliches Recht für alle Beschäftigten werden?","재택근무를 모든 근로자의 법적 권리로 만들어야 할까?","Meiner Ansicht nach sollte es ein Recht auf Homeoffice geben, allerdings nicht für jeden Beruf. Einerseits spart man Zeit und Fahrtkosten, andererseits fehlt der persönliche Kontakt im Team. Deshalb fände ich ein Modell mit zwei oder drei Tagen im Büro am sinnvollsten."],["Welche Vor- und Nachteile hat das Leben in einer Großstadt?","대도시 생활의 장단점은?","Ein großer Vorteil ist das vielfältige Angebot an Kultur, Jobs und öffentlichen Verkehrsmitteln. Ein Nachteil sind die hohen Mieten und der Lärm. Ich persönlich lebe gern in der Stadt, könnte mir aber vorstellen, später aufs Land zu ziehen."],["Sollten Smartphones an Schulen verboten werden?","학교에서 스마트폰을 금지해야 할까?","Ein komplettes Verbot halte ich für übertrieben. Smartphones können im Unterricht sinnvoll eingesetzt werden, zum Beispiel für Recherchen. Wichtig ist aber, dass klare Regeln gelten, damit die Schüler nicht ständig abgelenkt werden."],["Was tun Sie persönlich für den Umweltschutz?","환경 보호를 위해 개인적으로 무엇을 하나요?","Ich versuche, möglichst wenig Plastik zu verwenden, und fahre meistens mit dem Fahrrad. Außerdem esse ich seltener Fleisch als früher. Natürlich reicht das allein nicht, aber jeder kann einen kleinen Beitrag leisten."],["Beschreiben Sie eine schwierige Entscheidung, die Sie treffen mussten.","내려야 했던 어려운 결정을 설명해 보세요.","Die schwierigste Entscheidung war, meinen sicheren Job zu kündigen, um im Ausland zu studieren. Ich hatte Angst vor der finanziellen Unsicherheit. Im Nachhinein bin ich aber sehr froh, weil ich viel gelernt habe."],["Wie hat die Digitalisierung Ihren Alltag verändert?","디지털화가 일상을 어떻게 바꾸었나요?","Fast alles erledige ich heute online: Bankgeschäfte, Einkäufe und sogar Arztermine. Das ist bequem, aber ich merke auch, dass ich weniger konzentriert bin. Deshalb lege ich abends das Handy bewusst weg."],["Sollte der öffentliche Nahverkehr kostenlos sein?","대중교통은 무료여야 할까?","Ich finde die Idee grundsätzlich gut, weil dadurch weniger Menschen mit dem Auto fahren würden. Allerdings stellt sich die Frage, wer das finanzieren soll. Vielleicht wäre ein günstiges Monatsticket ein guter Kompromiss."],["Welche Rolle spielen soziale Medien in Ihrem Leben?","소셜 미디어는 당신의 삶에서 어떤 역할을 하나요?","Ich nutze soziale Medien vor allem, um mit Freunden im Ausland in Kontakt zu bleiben. Nachrichten lese ich dort kaum, weil ich vielen Quellen nicht traue. Manchmal verbringe ich zu viel Zeit damit, das gebe ich zu."],["Ist es besser, im Team oder allein zu arbeiten?","팀으로 일하는 것과 혼자 일하는 것 중 무엇이 나은가?","Das kommt auf die Aufgabe an. Bei komplexen Projekten ist Teamarbeit sinnvoll, weil man verschiedene Perspektiven einbringen kann. Für Aufgaben, die viel Konzentration erfordern, arbeite ich aber lieber allein."],["Sollten Arbeitnehmer nur noch vier Tage pro Woche arbeiten?","주 4일 근무제를 도입해야 할까?","Eine Vier-Tage-Woche könnte die Gesundheit und Motivation der Beschäftigten verbessern. Andererseits ist sie nicht in jeder Branche umsetzbar, zum Beispiel in Krankenhäusern. Ich würde es begrüßen, wenn Firmen das zumindest testen würden."],["Was halten Sie von Fast Fashion?","패스트 패션에 대해 어떻게 생각하나요?","Ich sehe Fast Fashion kritisch, weil sie viele Ressourcen verbraucht und die Arbeitsbedingungen oft schlecht sind. Ich kaufe inzwischen lieber weniger, dafür hochwertigere Kleidung oder Second-Hand-Sachen."],["Welche Erfahrungen haben Sie beim Deutschlernen gemacht?","독일어를 배우며 어떤 경험을 했나요?","Am Anfang fand ich vor allem die Artikel und die Fälle schwierig. Inzwischen fällt mir das Sprechen leichter, aber beim Hören von Dialekten habe ich noch Probleme. Am meisten hat mir geholfen, regelmäßig mit Muttersprachlern zu sprechen."],["Sollte man ein Jahr nach der Schule ins Ausland gehen?","고등학교 졸업 후 1년간 해외에 나가야 할까?","Ich halte ein Auslandsjahr für eine wertvolle Erfahrung, weil man selbstständiger wird und eine neue Sprache lernt. Es ist allerdings nicht für jeden finanzierbar. Deshalb sollte es mehr Stipendien geben."],["Wie wichtig ist Ihnen ein hohes Gehalt im Vergleich zu einer sinnvollen Arbeit?","높은 연봉과 의미 있는 일 중 무엇이 더 중요한가요?","Natürlich muss das Gehalt zum Leben reichen. Wichtiger ist mir aber, dass ich meine Arbeit sinnvoll finde und ein gutes Verhältnis zu den Kollegen habe. Für mehr Geld würde ich keinen Job annehmen, der mich unglücklich macht."],["Sollten Großstädte Autos aus der Innenstadt verbannen?","대도시는 도심에서 자동차를 금지해야 할까?","Eine autofreie Innenstadt hätte viele Vorteile: weniger Lärm, sauberere Luft und mehr Platz für Fußgänger. Allerdings müssten zuerst Busse und Bahnen ausgebaut werden. Außerdem darf man ältere und behinderte Menschen nicht vergessen."],["Wie stellen Sie sich Ihr Leben in zehn Jahren vor?","10년 후 당신의 삶을 어떻게 상상하나요?","In zehn Jahren würde ich gern in Deutschland in meinem Fachbereich arbeiten. Ich hoffe, dass ich dann fließend Deutsch spreche und vielleicht eine Familie habe. Wichtig ist mir vor allem, dass ich gesund und zufrieden bin."]];
 
-const PROMPTS=[["Ich stelle mich vor","자기소개: 이름, 나이, 사는 곳, 직업, 취미를 4~6문장으로 써 보세요.","Ich heiße … / Ich wohne in … / Ich bin … von Beruf. / In meiner Freizeit …"],["Mein Tagesablauf","평소 하루 일과를 시간 순서대로. 분리동사(aufstehen, einkaufen 등)를 2개 이상 쓰세요.","Um … Uhr stehe ich auf. / Dann … / Danach … / Am Abend …"],["Mein Wochenende","지난 주말에 한 일을 현재완료(Perfekt)로 써 보세요.","Am Samstag habe ich … / Ich bin … gegangen. / Es war …"],["Meine Familie","가족을 소개해 보세요.","Ich habe … / Mein Vater ist … / Meine Schwester wohnt …"],["Meine Wohnung","사는 집을 묘사해 보세요.","Meine Wohnung hat … / Es gibt … / Mir gefällt …"],["Essen","좋아하는 음식과 싫어하는 음식, 그 이유를 weil로 써 보세요.","Ich esse gern …, weil … / Ich mag kein …"],["Eine Einladung","친구를 생일 파티에 초대하는 짧은 메시지를 써 보세요.","Liebe … / Ich lade dich zu meiner Party ein. / Kannst du …? / Viele Grüße"],["Warum Deutsch?","독일어를 배우는 이유와 목표를 써 보세요.","Ich lerne Deutsch, weil … / Ich möchte … / In einem Jahr will ich …"],["Das Wetter heute","오늘 날씨와, 날씨에 따라 하는 일을 써 보세요.","Heute ist es … / Wenn es regnet, … / Bei Sonne …"],["Im Restaurant","식당에서 주문하는 짧은 대화문을 써 보세요.","Ich hätte gern … / Die Rechnung, bitte. / Zusammen oder getrennt?"],["Meine Stadt","사는 도시를 소개하고 가볼 만한 곳을 추천해 보세요.","In meiner Stadt gibt es … / Man kann … / Besonders schön ist …"],["Ich bin krank","몸이 아파 약속을 취소하는 메시지를 써 보세요.","Es tut mir leid, aber … / Ich bin krank. / Können wir … ?"],["Mein Traumurlaub","가 보고 싶은 여행지와 하고 싶은 일을 써 보세요.","Ich möchte nach … fahren. / Dort will ich … / Ich würde gern …"],["Gestern","어제 있었던 일을 일기처럼 써 보세요.","Gestern bin ich … / Dann habe ich … / Am Abend …"]];
+const PROMPTS=[["Homeoffice – Fluch oder Segen?","포럼에 의견글 쓰기: 재택근무의 장단점과 당신의 입장 (120~180단어).","Einerseits … andererseits … / Meiner Ansicht nach … / Abschließend lässt sich sagen, dass …"],["Beschwerde an eine Hausverwaltung","관리사무소에 보내는 항의 메일: 몇 주째 난방이 고장 났는데 해결되지 않음. 문제, 지금까지의 경과, 요구 사항을 쓰세요.","Sehr geehrte Damen und Herren, / seit … / Ich fordere Sie daher auf, … / Mit freundlichen Grüßen"],["Ein Bewerbungsschreiben","관심 있는 직장에 보내는 지원 동기서: 경력, 강점, 지원 동기.","Mit großem Interesse habe ich … gelesen. / Bereits während … / Über eine Einladung zu einem Vorstellungsgespräch würde ich mich sehr freuen."],["Soziale Medien und Jugendliche","청소년의 소셜 미디어 사용에 대한 장단점과 해결책 제시.","Es lässt sich nicht leugnen, dass … / Ein weiteres Argument ist … / Eine mögliche Lösung wäre …"],["Stadt oder Land?","도시 생활과 시골 생활을 비교하고 당신의 선택을 근거와 함께 쓰세요.","Im Vergleich zu … / Während …, … / Für mich persönlich kommt … nicht in Frage, weil …"],["Bitte um Terminverschiebung","교수/상사에게 공손하게 약속 연기를 요청하는 메일 (Konjunktiv II 활용).","Leider muss ich Sie bitten, … / Wäre es möglich, … ? / Ich bitte um Ihr Verständnis."],["Nachhaltig leben – aber wie?","개인이 지속 가능하게 살 수 있는 방법과 그 한계.","Jeder Einzelne kann dazu beitragen, indem … / Allerdings reicht es nicht aus, … / Die Politik müsste …"],["Grafikbeschreibung","가상의 통계를 하나 떠올려 설명하세요: 독일인의 통근 수단 변화 (자동차 감소, 자전거 증가).","Die Grafik zeigt … / Auffällig ist, dass … / Im Vergleich zu … ist der Anteil … gestiegen."],["Mein Lieblingsbuch oder -film","좋아하는 책/영화를 소개하고 추천하는 리뷰.","Es handelt sich um … / Besonders beeindruckt hat mich … / Ich kann … jedem empfehlen, der …"],["Eine Reklamation","온라인으로 산 제품에 결함이 있음. 환불 또는 교환을 요구하는 메일.","Am … habe ich bei Ihnen … bestellt. / Leider musste ich feststellen, dass … / Ich bitte Sie daher, …"],["Ehrenamt","자원봉사 활동이 개인과 사회에 주는 의미.","Ehrenamtliches Engagement ist … / Zum einen …, zum anderen … / Meiner Erfahrung nach …"],["Künstliche Intelligenz im Alltag","AI가 일상과 일자리에 미치는 영향에 대한 의견.","Immer mehr Menschen nutzen … / Kritiker befürchten, dass … / Ich bin der Meinung, dass …"],["Leserbrief","도심 자동차 통행 금지 계획에 대한 신문 독자 투고.","Mit Interesse habe ich Ihren Artikel über … gelesen. / Ich teile die Ansicht, dass … / Zwar …, aber …"],["Rückblick auf ein Jahr","지난 1년을 돌아보고 내년 목표를 쓰세요 (Plusquamperfekt·Futur 포함).","Nachdem ich … hatte, … / Rückblickend kann ich sagen, … / Im nächsten Jahr werde ich …"]];
 
 const TEXTS=[
-{id:"tag",t:"Minas Tag",lv:"A1",de:["Mina wohnt in Seoul. Sie ist 28 Jahre alt und arbeitet in einem Büro. Jeden Morgen steht sie um halb sieben auf. Zuerst trinkt sie einen Kaffee, dann fährt sie mit der U-Bahn zur Arbeit. Die Fahrt dauert vierzig Minuten. In der U-Bahn lernt sie deutsche Wörter.","Mittags isst sie mit ihren Kollegen in der Kantine. Am Abend geht sie oft ins Fitnessstudio. Danach kocht sie und sieht ein bisschen fern. Um elf Uhr geht sie ins Bett."],
-gl:[["aufstehen","일어나다"],["zuerst","먼저"],["dauern","(시간이) 걸리다"],["mittags","점심때"],["die Kantine","구내식당"],["das Fitnessstudio","헬스장"],["fernsehen","TV를 보다"]],
-q:[["미나는 무엇을 타고 출근하나요?",["버스","지하철","자전거"],1],["출근하는 데 얼마나 걸리나요?",["20분","40분","1시간"],1],["저녁에 미나가 자주 하는 일은?",["헬스장에 간다","친구를 만난다","독일어 수업을 듣는다"],0]],
-ko:"미나는 서울에 산다. 그녀는 28살이고 사무실에서 일한다. 매일 아침 그녀는 6시 반에 일어난다. 먼저 커피를 한 잔 마시고, 그다음 지하철을 타고 출근한다. 가는 데 40분이 걸린다. 지하철에서 그녀는 독일어 단어를 공부한다. 점심에는 동료들과 구내식당에서 먹는다. 저녁에는 자주 헬스장에 간다. 그 후 요리를 하고 TV를 조금 본다. 11시에 잠자리에 든다."},
-{id:"cafe",t:"Im Café",lv:"A1",de:["Kellner: Guten Tag! Was darf es sein?","Jonas: Ich hätte gern einen Cappuccino und ein Stück Apfelkuchen.","Kellner: Mit Sahne?","Jonas: Nein, danke. Ohne Sahne, bitte.","Kellner: Und für Sie?","Lea: Für mich nur ein Mineralwasser, bitte. Ich habe keinen Hunger.","Kellner: Gern. Möchten Sie noch etwas?","Jonas: Nein, das ist alles. Können wir gleich bezahlen?","Kellner: Natürlich. Zusammen oder getrennt?","Lea: Getrennt, bitte.","Kellner: Der Cappuccino und der Kuchen kosten sieben Euro achtzig. Das Wasser kostet zwei Euro fünfzig."],
-gl:[["Was darf es sein?","무엇을 드릴까요?"],["ein Stück","한 조각"],["die Sahne","생크림"],["ohne","~없이"],["der Hunger","배고픔"],["gleich","바로"],["getrennt","따로"]],
-q:[["요나스가 주문한 것은?",["카푸치노와 사과 케이크","커피와 치즈케이크","물과 사과 케이크"],0],["레아가 물만 주문한 이유는?",["돈이 없어서","배가 고프지 않아서","다이어트 중이라서"],1],["두 사람은 어떻게 계산하나요?",["함께","따로","나중에"],1]],
-ko:"웨이터: 안녕하세요! 무엇을 드릴까요? / 요나스: 카푸치노 한 잔과 사과 케이크 한 조각 주세요. / 웨이터: 생크림 얹어 드릴까요? / 요나스: 아니요, 괜찮아요. 생크림 없이 주세요. / 웨이터: 손님은요? / 레아: 저는 탄산수만 주세요. 배가 안 고파서요. / 웨이터: 네. 더 필요한 건 없으세요? / 요나스: 아니요, 그게 다예요. 바로 계산할 수 있을까요? / 웨이터: 물론이죠. 같이 하시나요, 따로 하시나요? / 레아: 따로요. / 웨이터: 카푸치노와 케이크는 7유로 80센트, 물은 2유로 50센트입니다."},
-{id:"wohnung",t:"Eine neue Wohnung",lv:"A2",de:["Seit einem Monat wohne ich in einer neuen Wohnung in Leipzig. Sie hat zwei Zimmer, eine kleine Küche und ein Bad mit Fenster. Das Wohnzimmer ist hell, weil es zwei große Fenster hat. Leider gibt es keinen Aufzug, deshalb muss ich jeden Tag viele Treppen steigen.","Die Miete ist nicht zu hoch: Ich bezahle 520 Euro warm. Meine Nachbarn sind sehr freundlich. Gestern hat mir die Nachbarin von unten einen Kuchen gebracht. Am Samstag möchte ich eine kleine Party machen und meine Freunde einladen."],
-gl:[["seit","~ 이래로, ~째"],["hell","밝은"],["der Aufzug","엘리베이터"],["die Treppe","계단"],["die Miete","월세"],["warm (Miete)","난방비 포함"],["die Nachbarin","이웃(여)"],["einladen","초대하다"]],
-q:[["이 집에 없는 것은?",["엘리베이터","부엌","창문 있는 욕실"],0],["거실이 밝은 이유는?",["남향이라서","큰 창문이 두 개 있어서","조명이 좋아서"],1],["어제 이웃이 가져온 것은?",["꽃","케이크","와인"],1]],
-ko:"한 달 전부터 나는 라이프치히의 새 집에 살고 있다. 방 두 개, 작은 부엌, 창문이 있는 욕실이 있다. 큰 창문이 두 개 있어서 거실이 밝다. 아쉽게도 엘리베이터가 없어서 매일 계단을 많이 올라야 한다. 월세는 그리 비싸지 않다. 난방비 포함 520유로를 낸다. 이웃들은 아주 친절하다. 어제 아래층 이웃이 케이크를 가져다주었다. 토요일에 작은 파티를 열어 친구들을 초대하고 싶다."},
-{id:"berlin",t:"Ein Wochenende in Berlin",lv:"A2",de:["Letztes Wochenende bin ich mit meiner Freundin nach Berlin gefahren. Wir haben in einem kleinen Hotel in Kreuzberg übernachtet. Am Samstag haben wir zuerst das Brandenburger Tor besichtigt. Danach sind wir zur East Side Gallery gegangen und haben viele Fotos gemacht.","Am Nachmittag hat es geregnet, deshalb waren wir im Museum. Am Abend haben wir Currywurst gegessen. Sie war lecker, aber sehr scharf! Am Sonntag sind wir lange spazieren gegangen. Die Reise war kurz, aber wir hatten viel Spaß."],
-gl:[["letztes Wochenende","지난 주말"],["übernachten","묵다, 숙박하다"],["besichtigen","구경하다"],["danach","그 후에"],["deshalb","그래서"],["scharf","매운"],["der Spaß","재미"]],
-q:[["토요일 오후에 무엇을 했나요?",["박물관에 갔다","쇼핑을 했다","호텔에서 쉬었다"],0],["어디에서 묵었나요?",["친구 집","작은 호텔","호스텔"],1],["커리부어스트는 어땠나요?",["싱거웠다","맛있었지만 아주 매웠다","너무 비쌌다"],1]],
-ko:"지난 주말 나는 여자친구와 베를린에 갔다. 우리는 크로이츠베르크의 작은 호텔에서 묵었다. 토요일에는 먼저 브란덴부르크 문을 구경했다. 그 후 이스트사이드 갤러리에 가서 사진을 많이 찍었다. 오후에 비가 와서 박물관에 있었다. 저녁에는 커리부어스트를 먹었다. 맛있었지만 아주 매웠다! 일요일에는 오래 산책했다. 여행은 짧았지만 아주 즐거웠다."},
-{id:"wetter",t:"Das Wetter in Deutschland",lv:"A2",de:["In Deutschland gibt es vier Jahreszeiten. Im Frühling wird es langsam wärmer und die Bäume werden grün. Der Sommer ist meistens warm, manchmal auch heiß, aber es regnet oft. Viele Menschen sitzen dann gern draußen im Biergarten.","Im Herbst ist es windig und die Blätter fallen. Der Winter ist kalt und dunkel. In den Bergen im Süden liegt oft Schnee, aber in Städten wie Hamburg regnet es eher. Die Deutschen sagen: Es gibt kein schlechtes Wetter, nur schlechte Kleidung."],
-gl:[["die Jahreszeit","계절"],["wärmer","더 따뜻한"],["meistens","대개"],["draußen","밖에서"],["windig","바람 부는"],["das Blatt","잎"],["eher","오히려"],["die Kleidung","옷"]],
-q:[["독일의 여름 날씨로 맞는 것은?",["항상 건조하다","대개 따뜻하지만 비가 자주 온다","눈이 자주 온다"],1],["겨울에 남쪽 산에는 무엇이 자주 있나요?",["비","눈","안개"],1],["마지막 독일 속담의 뜻은?",["나쁜 날씨란 없고 나쁜 옷이 있을 뿐이다","날씨는 언제나 나쁘다","옷은 비싸다"],0]],
-ko:"독일에는 사계절이 있다. 봄에는 날이 점점 따뜻해지고 나무가 푸르러진다. 여름은 대개 따뜻하고 가끔 덥지만 비가 자주 온다. 그러면 많은 사람이 밖의 비어가르텐에 앉아 있기를 좋아한다. 가을에는 바람이 불고 잎이 떨어진다. 겨울은 춥고 어둡다. 남쪽 산에는 눈이 자주 쌓이지만 함부르크 같은 도시에서는 오히려 비가 온다. 독일 사람들은 말한다. 나쁜 날씨는 없다, 나쁜 옷이 있을 뿐."},
-{id:"email",t:"Eine E-Mail an Sophie",lv:"A2",de:["Liebe Sophie,","vielen Dank für deine Nachricht! Mir geht es gut, aber ich habe im Moment viel zu tun. Seit Januar mache ich einen Deutschkurs am Abend. Der Kurs ist anstrengend, aber er macht mir Spaß. Unsere Lehrerin kommt aus Wien und spricht sehr deutlich.","Im Juli habe ich zwei Wochen Urlaub. Hast du dann Zeit? Ich möchte dich gern in Köln besuchen. Wir könnten zusammen ins Museum gehen oder am Rhein spazieren gehen.","Schreib mir bald! Viele Grüße, Hana"],
-gl:[["die Nachricht","소식, 메시지"],["im Moment","지금은"],["viel zu tun haben","할 일이 많다"],["anstrengend","힘든"],["deutlich","분명하게"],["der Urlaub","휴가"],["wir könnten","우리 ~할 수도 있겠다"]],
-q:[["하나는 언제부터 독일어 수업을 듣나요?",["1월","6월","7월"],0],["선생님은 어디 출신인가요?",["쾰른","빈","베를린"],1],["7월에 하나가 하고 싶은 것은?",["소피를 방문하는 것","수업을 더 듣는 것","빈에 가는 것"],0]],
-ko:"사랑하는 소피에게, 소식 고마워! 나는 잘 지내지만 요즘 할 일이 많아. 1월부터 저녁에 독일어 수업을 듣고 있어. 수업은 힘들지만 재미있어. 우리 선생님은 빈 출신이고 아주 또박또박 말씀하셔. 7월에 2주 휴가가 있어. 그때 시간 있어? 쾰른으로 너를 만나러 가고 싶어. 같이 박물관에 가거나 라인강 가를 산책할 수도 있겠다. 곧 답장 줘! 안부를 전하며, 하나"}];
+{id:"homeoffice",t:"Zurück ins Büro?",lv:"B2",de:["Seit der Pandemie hat sich die Arbeitswelt grundlegend verändert. Während das Homeoffice früher eher die Ausnahme war, arbeiten heute viele Beschäftigte zumindest teilweise von zu Hause aus. Nun fordern jedoch immer mehr Unternehmen ihre Mitarbeitenden auf, wieder häufiger ins Büro zu kommen.","Die Arbeitgeber argumentieren, dass Kreativität und Zusammenhalt unter der räumlichen Distanz leiden. Spontane Gespräche in der Kaffeeküche, aus denen oft neue Ideen entstehen, ließen sich digital kaum ersetzen. Viele Beschäftigte sehen das anders: Sie schätzen die gewonnene Zeit, da der Arbeitsweg wegfällt, und fühlen sich zu Hause sogar produktiver.","Studien zeigen ein gemischtes Bild. Zwar steigt die Zufriedenheit der Mitarbeitenden im Homeoffice, allerdings fällt es vor allem Berufseinsteigern schwerer, sich ins Team zu integrieren. Viele Experten halten deshalb hybride Modelle für den besten Kompromiss."],
+gl:[["grundlegend","근본적으로"],["die Ausnahme","예외"],["auffordern","요구하다"],["der Zusammenhalt","결속력"],["ersetzen","대체하다"],["wegfallen","없어지다"],["der Berufseinsteiger","사회 초년생"],["hybrid","하이브리드의, 혼합형의"]],
+q:[["Was kritisieren die Arbeitgeber am Homeoffice?",["Die Beschäftigten arbeiten weniger.","Kreativität und Zusammenhalt leiden.","Die Technik ist zu teuer."],1],["Warum fühlen sich viele Beschäftigte im Homeoffice wohl?",["Sie sparen Zeit, weil der Arbeitsweg wegfällt.","Sie verdienen mehr Geld.","Sie haben weniger Aufgaben."],0],["Für wen ist das Homeoffice laut Studien schwieriger?",["Für Führungskräfte","Für Eltern","Für Berufseinsteiger"],2]],
+ko:"팬데믹 이후 노동 환경은 근본적으로 바뀌었다. 예전에는 재택근무가 오히려 예외였지만, 오늘날 많은 근로자가 적어도 부분적으로는 집에서 일한다. 그런데 이제 점점 더 많은 기업이 직원들에게 다시 더 자주 사무실에 나오라고 요구하고 있다. 고용주들은 물리적 거리 때문에 창의성과 결속력이 떨어진다고 주장한다. 새로운 아이디어가 종종 생겨나는 탕비실에서의 즉흥적인 대화는 디지털로 거의 대체할 수 없다는 것이다. 많은 직원은 다르게 본다. 출퇴근이 없어져 얻은 시간을 소중히 여기고, 집에서 오히려 더 생산적이라고 느낀다. 연구 결과는 엇갈린다. 재택근무를 하는 직원의 만족도는 올라가지만, 특히 사회 초년생은 팀에 녹아들기가 더 어렵다. 그래서 많은 전문가는 하이브리드 모델을 최선의 타협안으로 본다."},
+{id:"vier",t:"Die Vier-Tage-Woche",lv:"B2",de:["In mehreren europäischen Ländern wird derzeit die Vier-Tage-Woche getestet. Die Idee: Die Beschäftigten arbeiten nur noch vier statt fünf Tage, erhalten aber weiterhin das volle Gehalt. Im Gegenzug sollen sie ihre Arbeit effizienter organisieren.","Die ersten Ergebnisse klingen vielversprechend. In einem britischen Pilotprojekt gaben die meisten Teilnehmenden an, weniger gestresst zu sein und besser zu schlafen. Gleichzeitig blieb die Produktivität der Firmen weitgehend stabil. Fast alle Unternehmen beschlossen, das Modell nach der Testphase beizubehalten.","Kritiker geben allerdings zu bedenken, dass sich das Konzept nicht auf alle Branchen übertragen lässt. In der Pflege, im Handel oder in der Gastronomie fehlen ohnehin schon Fachkräfte. Würde dort die Arbeitszeit verkürzt, müssten zusätzliche Mitarbeitende eingestellt werden, die es auf dem Arbeitsmarkt kaum gibt."],
+gl:[["derzeit","현재"],["im Gegenzug","그 대가로"],["vielversprechend","유망한"],["angeben","진술하다, 밝히다"],["weitgehend","대체로"],["beibehalten","유지하다"],["zu bedenken geben","우려를 제기하다"],["die Fachkraft","전문 인력"]],
+q:[["Was erhalten die Beschäftigten bei der Vier-Tage-Woche?",["Ein geringeres Gehalt","Weiterhin das volle Gehalt","Einen Bonus"],1],["Was ergab das britische Pilotprojekt?",["Die Produktivität sank stark.","Die Teilnehmenden waren weniger gestresst.","Die meisten Firmen beendeten das Modell."],1],["Warum ist das Modell in der Pflege schwer umsetzbar?",["Weil dort Fachkräfte fehlen","Weil die Löhne zu hoch sind","Weil niemand es möchte"],0]],
+ko:"현재 여러 유럽 국가에서 주 4일 근무제가 시험되고 있다. 아이디어는 근로자가 5일 대신 4일만 일하면서도 급여는 그대로 받는 것이다. 그 대가로 일을 더 효율적으로 조직해야 한다. 첫 결과는 유망해 보인다. 영국의 한 시범 사업에서 대부분의 참가자는 스트레스가 줄고 잠을 더 잘 잔다고 밝혔다. 동시에 기업의 생산성은 대체로 안정적으로 유지되었다. 거의 모든 기업이 시험 기간 후에도 이 모델을 유지하기로 했다. 하지만 비판자들은 이 개념을 모든 업종에 적용할 수는 없다고 우려한다. 간병, 유통, 요식업에서는 이미 전문 인력이 부족하다. 그곳에서 근로 시간을 줄이면 추가 인력을 채용해야 하는데, 노동 시장에는 그런 인력이 거의 없다."},
+{id:"fashion",t:"Die Schattenseiten der Fast Fashion",lv:"B2",de:["Ein T-Shirt für fünf Euro, eine Jeans für zwanzig: Kleidung war noch nie so billig wie heute. Große Modeketten bringen inzwischen fast jede Woche neue Kollektionen auf den Markt. Für die Kundschaft ist das verlockend, für die Umwelt hingegen eine enorme Belastung.","Für die Herstellung einer einzigen Jeans werden mehrere tausend Liter Wasser verbraucht. Hinzu kommen Chemikalien, die in den Produktionsländern häufig ungefiltert in Flüsse gelangen. Auch die Arbeitsbedingungen in den Fabriken stehen seit Jahren in der Kritik: Lange Arbeitszeiten und niedrige Löhne sind keine Seltenheit.","Immer mehr Verbraucherinnen und Verbraucher reagieren darauf, indem sie Second-Hand-Kleidung kaufen oder Kleidungsstücke reparieren lassen, statt sie wegzuwerfen. Ob dieser Trend ausreicht, um die Branche grundlegend zu verändern, bleibt jedoch fraglich."],
+gl:[["die Modekette","패션 체인점"],["verlockend","유혹적인"],["die Belastung","부담"],["die Herstellung","제조"],["gelangen","도달하다, 흘러 들어가다"],["in der Kritik stehen","비판을 받다"],["die Seltenheit","드문 일"],["fraglich","의문스러운"]],
+q:[["Wie oft bringen große Modeketten neue Kollektionen heraus?",["Einmal im Jahr","Fast jede Woche","Jeden Monat"],1],["Welches Problem wird im zweiten Absatz NICHT genannt?",["Hoher Wasserverbrauch","Hohe Transportkosten","Schlechte Arbeitsbedingungen"],1],["Wie schätzt der Text die Wirkung des Second-Hand-Trends ein?",["Er wird die Branche sicher verändern.","Es ist unklar, ob er ausreicht.","Er ist bedeutungslos."],1]],
+ko:"5유로짜리 티셔츠, 20유로짜리 청바지. 옷이 오늘날만큼 싼 적은 없었다. 대형 패션 체인은 이제 거의 매주 새 컬렉션을 시장에 내놓는다. 소비자에게는 유혹적이지만 환경에는 엄청난 부담이다. 청바지 한 벌을 만드는 데 수천 리터의 물이 소비된다. 여기에 생산국에서 종종 걸러지지 않은 채 강으로 흘러드는 화학 물질이 더해진다. 공장의 노동 조건도 수년째 비판을 받고 있다. 긴 노동 시간과 낮은 임금은 드문 일이 아니다. 점점 더 많은 소비자가 이에 대응해 중고 옷을 사거나 옷을 버리는 대신 수선해서 입는다. 그러나 이 흐름이 업계를 근본적으로 바꾸기에 충분할지는 여전히 의문이다."},
+{id:"mehrsprachig",t:"Mehrsprachigkeit als Chance",lv:"B2",de:["Rund ein Viertel der Kinder in Deutschland wächst mit mehr als einer Sprache auf. Lange Zeit befürchteten Eltern und Lehrkräfte, dass Mehrsprachigkeit die Kinder überfordern und ihre Entwicklung verzögern könnte. Heute weiß man, dass diese Sorge weitgehend unbegründet ist.","Sprachwissenschaftler betonen, dass mehrsprachige Kinder zwar manchmal Wörter aus verschiedenen Sprachen mischen, dies aber ein ganz normaler Teil des Lernprozesses sei. Langfristig profitierten sie sogar: Sie könnten sich oft besser konzentrieren und fänden sich leichter in neue Situationen ein.","Entscheidend sei allerdings, dass beide Sprachen regelmäßig und in vielfältigen Situationen gesprochen würden. Experten raten Eltern deshalb, mit ihren Kindern die Sprache zu sprechen, die sie selbst am besten beherrschen, statt sich zu einer Sprache zu zwingen, in der sie sich unsicher fühlen."],
+gl:[["aufwachsen","자라다"],["befürchten","우려하다"],["überfordern","무리한 요구를 하다, 감당 못 하게 하다"],["unbegründet","근거 없는"],["profitieren","이익을 얻다"],["sich einfinden in","~에 적응하다"],["entscheidend","결정적인"],["beherrschen","능숙하게 구사하다"]],
+q:[["Was befürchteten Eltern und Lehrkräfte früher?",["Mehrsprachigkeit könnte die Entwicklung verzögern.","Kinder würden keine Freunde finden.","Kinder würden Deutsch nicht mögen."],0],["Wie bewerten Sprachwissenschaftler das Mischen von Wörtern?",["Als ernstes Problem","Als normalen Teil des Lernens","Als Zeichen von Faulheit"],1],["Welche Sprache sollen Eltern laut Experten sprechen?",["Immer Deutsch","Die Sprache, die sie am besten beherrschen","Abwechselnd alle Sprachen"],1]],
+ko:"독일 어린이의 약 4분의 1이 두 개 이상의 언어로 자란다. 오랫동안 부모와 교사들은 다중 언어가 아이들에게 부담을 주고 발달을 늦출 수 있다고 우려했다. 오늘날 이런 걱정은 대체로 근거가 없다는 것이 알려져 있다. 언어학자들은 다중 언어 아이들이 가끔 여러 언어의 단어를 섞기도 하지만 이는 학습 과정의 아주 정상적인 일부라고 강조한다. 장기적으로는 오히려 이익을 얻는다고 한다. 집중력이 더 좋은 경우가 많고 새로운 상황에 더 쉽게 적응한다는 것이다. 다만 결정적인 것은 두 언어를 규칙적으로, 다양한 상황에서 사용하는 것이라고 한다. 그래서 전문가들은 부모에게 자신이 확신이 없는 언어를 억지로 쓰기보다 자신이 가장 잘 구사하는 언어로 아이와 대화하라고 조언한다."},
+{id:"land",t:"Raus aufs Land?",lv:"B2",de:["Jahrzehntelang zog es vor allem junge Menschen in die Großstädte. Dort gab es Jobs, Universitäten und ein lebendiges Kulturleben. Inzwischen beobachten Forschende jedoch eine Gegenbewegung: Immer mehr Familien verlassen die Metropolen und ziehen in kleinere Orte oder sogar aufs Dorf.","Der wichtigste Grund sind die Wohnkosten. In Städten wie München oder Hamburg können sich Normalverdiener kaum noch eine größere Wohnung leisten. Auf dem Land hingegen bekommt man für dasselbe Geld oft ein Haus mit Garten. Möglich wird der Umzug häufig erst dadurch, dass man nicht mehr jeden Tag ins Büro pendeln muss.","Doch das Landleben hat auch seine Tücken. Busse fahren in manchen Regionen nur zweimal am Tag, Arztpraxen schließen und das Internet ist nicht überall schnell genug. Bürgermeister kleiner Gemeinden fordern deshalb mehr Investitionen in die Infrastruktur, damit die Neuankömmlinge auch langfristig bleiben."],
+gl:[["es zieht jemanden in","~를 끌어당기다"],["die Gegenbewegung","반대 흐름"],["sich etwas leisten","~할 여유가 있다"],["der Normalverdiener","평범한 소득자"],["pendeln","통근하다"],["die Tücke","함정, 어려움"],["die Gemeinde","지방 자치체, 마을"],["der Neuankömmling","새로 온 사람"]],
+q:[["Was ist der wichtigste Grund für den Umzug aufs Land?",["Die Natur","Die Wohnkosten","Die Schulen"],1],["Was macht den Umzug oft erst möglich?",["Bessere Busverbindungen","Dass man nicht täglich ins Büro pendeln muss","Höhere Gehälter"],1],["Was fordern die Bürgermeister?",["Mehr Investitionen in die Infrastruktur","Weniger Zuzug","Höhere Steuern"],0]],
+ko:"수십 년 동안 특히 젊은이들이 대도시로 몰려들었다. 그곳에는 일자리, 대학, 활기찬 문화생활이 있었다. 그러나 이제 연구자들은 반대 흐름을 관찰하고 있다. 점점 더 많은 가족이 대도시를 떠나 작은 도시나 심지어 시골 마을로 이사한다. 가장 중요한 이유는 주거비다. 뮌헨이나 함부르크 같은 도시에서는 평범한 소득자가 더 넓은 집을 감당하기 어렵다. 반면 시골에서는 같은 돈으로 정원이 있는 집을 얻을 때가 많다. 이사가 가능해진 것은 대개 더 이상 매일 사무실로 출퇴근하지 않아도 되기 때문이다. 하지만 시골 생활에도 어려움이 있다. 어떤 지역에서는 버스가 하루에 두 번만 다니고, 병원이 문을 닫으며, 인터넷도 어디서나 충분히 빠르지는 않다. 그래서 작은 지자체의 시장들은 새로 온 주민이 오래 머물 수 있도록 기반 시설에 더 많이 투자하라고 요구한다."},
+{id:"nachrichten",t:"Nachrichten aus dem Netz",lv:"B2",de:["Für viele junge Erwachsene sind soziale Netzwerke inzwischen die wichtigste Nachrichtenquelle. Zeitungen werden kaum noch gekauft, und selbst die Abendnachrichten im Fernsehen verlieren an Bedeutung. Stattdessen informiert man sich über kurze Videos und Beiträge, die Algorithmen individuell auswählen.","Medienforscher sehen diese Entwicklung mit Sorge. Algorithmen bevorzugten Inhalte, die starke Gefühle auslösen, und zwar unabhängig davon, ob sie wahr sind oder nicht. Wer sich ausschließlich in sozialen Medien informiere, laufe Gefahr, in einer sogenannten Filterblase zu landen, in der nur noch die eigene Meinung bestätigt werde.","Um dem entgegenzuwirken, setzen viele Schulen auf Medienkompetenz. Schülerinnen und Schüler lernen dort, Quellen zu überprüfen, Falschmeldungen zu erkennen und unterschiedliche Perspektiven zu vergleichen. Fachleute sind sich einig: Ein Verbot sozialer Medien wäre weder realistisch noch sinnvoll, ein kritischer Umgang mit ihnen hingegen unverzichtbar."],
+gl:[["die Nachrichtenquelle","뉴스 출처"],["an Bedeutung verlieren","중요성을 잃다"],["bevorzugen","선호하다"],["auslösen","유발하다"],["Gefahr laufen","~할 위험이 있다"],["entgegenwirken","대응하다, 막다"],["die Falschmeldung","가짜 뉴스"],["unverzichtbar","없어서는 안 될"]],
+q:[["Welche Inhalte bevorzugen Algorithmen laut Medienforschern?",["Besonders wahre Inhalte","Inhalte, die starke Gefühle auslösen","Lange Artikel"],1],["Was ist eine Filterblase?",["Ein Ort, an dem nur die eigene Meinung bestätigt wird","Ein Programm gegen Viren","Eine Art Zeitung"],0],["Was halten Fachleute für unverzichtbar?",["Ein Verbot sozialer Medien","Einen kritischen Umgang mit sozialen Medien","Mehr Fernsehnachrichten"],1]],
+ko:"많은 젊은 성인에게 소셜 네트워크는 이제 가장 중요한 뉴스 출처다. 신문은 거의 사지 않고, 텔레비전 저녁 뉴스조차 중요성을 잃어 가고 있다. 대신 알고리즘이 개인별로 골라 주는 짧은 영상과 게시물로 정보를 얻는다. 미디어 연구자들은 이 흐름을 우려한다. 알고리즘은 사실 여부와 관계없이 강한 감정을 불러일으키는 콘텐츠를 선호한다는 것이다. 소셜 미디어로만 정보를 얻는 사람은 자신의 의견만 확인되는 이른바 필터 버블에 갇힐 위험이 있다. 이에 대응하기 위해 많은 학교가 미디어 리터러시 교육에 힘쓴다. 학생들은 출처를 확인하고, 가짜 뉴스를 알아보고, 서로 다른 관점을 비교하는 법을 배운다. 전문가들의 의견은 일치한다. 소셜 미디어를 금지하는 것은 현실적이지도 의미 있지도 않지만, 비판적으로 다루는 것은 꼭 필요하다."}];
 
 const UNITS=[
-{id:"artikel",t:"명사의 성과 관사",rule:`<p>독일어 명사는 <b class="g-der">남성 der</b> · <b class="g-die">여성 die</b> · <b class="g-das">중성 das</b> 중 하나이고, 복수는 모두 <b>die</b>입니다. 명사는 항상 대문자로 시작합니다.</p><p>성은 외워야 하지만 힌트가 있어요.</p><ul><li>-ung, -heit, -keit, -schaft, -ion, -tät → <b class="g-die">die</b></li><li>-chen, -lein (작은 것) → <b class="g-das">das</b></li><li>요일·달·계절 → <b class="g-der">der</b></li></ul><p>단어는 언제나 관사와 함께 외우세요.</p>`,
-it:[["___ Zeitung (신문)","die"],["___ Mädchen (소녀)","das"],["___ Montag (월요일)","der"],["___ Freiheit (자유)","die"],["___ Brötchen (작은 빵)","das"],["___ Sommer (여름)","der"],["___ Information (정보)","die"],["___ Kinder (아이들, 복수)","die"]]},
-{id:"praesens",t:"현재형 동사 변화",rule:`<p>동사 원형에서 <b>-en</b>을 떼고 인칭에 맞는 어미를 붙입니다.</p><table><tr><th>인칭</th><th>어미</th><th>wohnen</th></tr><tr><td>ich</td><td>-e</td><td>wohne</td></tr><tr><td>du</td><td>-st</td><td>wohnst</td></tr><tr><td>er/sie/es</td><td>-t</td><td>wohnt</td></tr><tr><td>wir</td><td>-en</td><td>wohnen</td></tr><tr><td>ihr</td><td>-t</td><td>wohnt</td></tr><tr><td>sie/Sie</td><td>-en</td><td>wohnen</td></tr></table><ul><li>어간이 -t, -d로 끝나면 e를 넣어요: du arbeit<b>e</b>st, er arbeit<b>e</b>t</li><li>du·er에서 모음이 바뀌는 동사: sprechen → du sprichst, lesen → er liest, fahren → er fährt</li></ul>`,
-it:[["Ich ___ in Seoul. (wohnen)","wohne"],["Du ___ gut Deutsch. (sprechen)","sprichst"],["Wir ___ heute Pizza. (machen)","machen"],["Er ___ bei Siemens. (arbeiten)","arbeitet"],["Ihr ___ sehr schnell. (lernen)","lernt"],["Sie (그녀) ___ ein Buch. (lesen)","liest"],["Was ___ du? (trinken)","trinkst"],["Er ___ morgen nach Berlin. (fahren)","fährt"]]},
-{id:"sein",t:"sein과 haben",rule:`<p>가장 많이 쓰는 두 동사는 불규칙입니다. 통째로 외우세요.</p><table><tr><th></th><th>sein (이다)</th><th>haben (가지다)</th></tr><tr><td>ich</td><td>bin</td><td>habe</td></tr><tr><td>du</td><td>bist</td><td>hast</td></tr><tr><td>er/sie/es</td><td>ist</td><td>hat</td></tr><tr><td>wir</td><td>sind</td><td>haben</td></tr><tr><td>ihr</td><td>seid</td><td>habt</td></tr><tr><td>sie/Sie</td><td>sind</td><td>haben</td></tr></table><p>배고픔·목마름·시간은 haben으로 말해요: Ich habe Hunger / Durst / Zeit.</p>`,
-it:[["Ich ___ Studentin. (sein)","bin"],["Du ___ müde. (sein)","bist"],["Wir ___ einen Hund. (haben)","haben"],["Er ___ keine Zeit. (haben)","hat"],["___ ihr aus Korea? (sein)","seid"],["Sie (그들) ___ Hunger. (haben)","haben"],["Das ___ mein Bruder. (sein)","ist"],["___ du Geschwister? (haben)","hast"]]},
-{id:"akk",t:"4격 (목적어)",rule:`<p>목적어(~을/를)는 4격(Akkusativ)입니다. <b>남성만</b> 바뀌고 나머지는 1격과 같아요.</p><table><tr><th></th><th>남성</th><th>여성</th><th>중성</th><th>복수</th></tr><tr><td>1격</td><td>der / ein</td><td>die / eine</td><td>das / ein</td><td>die</td></tr><tr><td>4격</td><td><b>den / einen</b></td><td>die / eine</td><td>das / ein</td><td>die</td></tr></table><p>kein도 같아요: keinen, keine, kein. 4격을 쓰는 동사: haben, brauchen, kaufen, sehen, es gibt.</p>`,
-it:[["Ich kaufe ___ Apfel. (ein)","einen"],["Siehst du ___ Mann dort? (der)","den"],["Wir brauchen ___ Wohnung. (eine)","eine"],["Ich habe ___ Auto. (kein)","kein"],["Es gibt hier ___ Supermarkt. (ein)","einen"],["Er trinkt ___ Kaffee. (der)","den"],["Ich lese ___ Buch. (das)","das"],["Hast du ___ Bruder? (ein)","einen"]]},
-{id:"dat",t:"3격과 전치사",rule:`<p>간접목적어(~에게)와 일부 전치사 뒤에는 3격(Dativ)을 씁니다.</p><table><tr><th></th><th>남성</th><th>여성</th><th>중성</th><th>복수</th></tr><tr><td>3격</td><td>dem / einem</td><td>der / einer</td><td>dem / einem</td><td>den (+n)</td></tr></table><ul><li>항상 3격: <b>aus, bei, mit, nach, seit, von, zu</b></li><li>축약: zu+dem=<b>zum</b>, zu+der=<b>zur</b>, bei+dem=beim, von+dem=vom</li><li>3격 동사: helfen, gefallen, danken, gehören (ich → mir, du → dir)</li></ul>`,
-it:[["Ich fahre mit ___ Bus. (der)","dem"],["Sie wohnt bei ___ Eltern. (ihre)","ihren"],["Ich gehe ___ Ärztin. (zu + die)","zur"],["Er kommt aus ___ Schweiz. (die)","der"],["Kannst du ___ helfen? (ich)","mir"],["Das Kleid gefällt ___. (ich)","mir"],["Wir gehen ___ Bahnhof. (zu + der)","zum"],["Ich lerne seit ___ Jahr Deutsch. (ein)","einem"]]},
-{id:"modal",t:"화법조동사",rule:`<p>화법조동사는 2번째 자리, 본동사는 <b>원형으로 문장 끝</b>에 둡니다: Ich <b>kann</b> heute nicht <b>kommen</b>.</p><table><tr><th></th><th>können</th><th>müssen</th><th>wollen</th><th>dürfen</th><th>möchten</th></tr><tr><td>ich</td><td>kann</td><td>muss</td><td>will</td><td>darf</td><td>möchte</td></tr><tr><td>du</td><td>kannst</td><td>musst</td><td>willst</td><td>darfst</td><td>möchtest</td></tr><tr><td>er/sie</td><td>kann</td><td>muss</td><td>will</td><td>darf</td><td>möchte</td></tr><tr><td>wir/sie</td><td>können</td><td>müssen</td><td>wollen</td><td>dürfen</td><td>möchten</td></tr><tr><td>ihr</td><td>könnt</td><td>müsst</td><td>wollt</td><td>dürft</td><td>möchtet</td></tr></table><p>ich와 er/sie/es 형태가 같다는 점을 기억하세요.</p>`,
-it:[["Ich ___ heute nicht kommen. (können)","kann"],["Du ___ mehr Wasser trinken. (müssen)","musst"],["___ ich hier rauchen? (dürfen)","darf"],["Wir ___ nach Italien fahren. (wollen)","wollen"],["Er ___ einen Tee. (möchten)","möchte"],["Kannst du Gitarre ___? (spielen)","spielen"],["Ihr ___ leise sein. (müssen)","müsst"],["Sie (그녀) ___ gut kochen. (können)","kann"]]},
-{id:"trenn",t:"분리동사",rule:`<p>auf-, an-, ein-, aus-, mit-, zu-, fern- 같은 앞철자는 현재형에서 떨어져 <b>문장 끝</b>으로 갑니다.</p><ul><li>aufstehen → Ich <b>stehe</b> um 7 Uhr <b>auf</b>.</li><li>anrufen → Ich <b>rufe</b> dich morgen <b>an</b>.</li><li>조동사가 있으면 붙여서 끝에: Ich muss früh <b>aufstehen</b>.</li><li>현재완료: auf<b>ge</b>standen, ein<b>ge</b>kauft</li></ul>`,
-it:[["Ich ___ um sechs Uhr auf. (aufstehen)","stehe"],["Wann ___ der Zug an? (ankommen)","kommt"],["Wir kaufen am Samstag ___. (einkaufen)","ein"],["Ich rufe dich morgen ___. (anrufen)","an"],["Er ___ jeden Abend fern. (fernsehen)","sieht"],["Kommst du heute ___? (mitkommen)","mit"],["Ich muss morgen früh ___. (aufstehen)","aufstehen"],["Mach bitte die Tür ___! (zumachen)","zu"]]},
-{id:"perfekt",t:"현재완료 (Perfekt)",rule:`<p>말할 때 과거는 대부분 현재완료로 합니다: <b>haben/sein</b>(2번째 자리) + <b>과거분사</b>(문장 끝).</p><ul><li>규칙: ge- … -t → machen → <b>gemacht</b>, arbeiten → gearbeitet</li><li>불규칙: ge- … -en → essen → <b>gegessen</b>, lesen → gelesen, sehen → gesehen</li><li>-ieren, be-, ver-, er- 동사는 ge- 없음: studiert, bezahlt, verstanden</li><li><b>sein</b>을 쓰는 동사: 이동·상태 변화 (gehen, fahren, fliegen, kommen, aufstehen)</li></ul>`,
-it:[["Ich habe gestern Pizza ___. (essen)","gegessen"],["Wir ___ nach Paris gefahren. (sein/haben)","sind"],["Hast du das Buch ___? (lesen)","gelesen"],["Er hat viel ___. (arbeiten)","gearbeitet"],["Ich ___ um 7 Uhr aufgestanden. (sein/haben)","bin"],["Sie hat in Berlin ___. (studieren)","studiert"],["Was hast du am Wochenende ___? (machen)","gemacht"],["Ich habe das nicht ___. (verstehen)","verstanden"]]},
-{id:"wort",t:"어순: 동사 2번째, weil·dass",rule:`<p>평서문에서 동사는 항상 <b>두 번째 자리</b>입니다. 다른 말이 앞에 오면 주어가 동사 뒤로 갑니다.</p><ul><li>Ich gehe heute ins Kino. → <b>Heute gehe ich</b> ins Kino.</li><li>weil, dass, ob, wenn 부문장에서는 동사가 <b>맨 끝</b>: …, weil ich krank <b>bin</b>.</li><li>부문장이 앞에 오면 주문장은 동사로 시작: Wenn es regnet, <b>bleibe</b> ich zu Hause.</li></ul>`,
-it:[["Heute ___ ich ins Kino. (gehen)","gehe"],["Am Montag ___ wir Deutsch. (lernen)","lernen"],["Ich bleibe zu Hause, weil ich krank ___. (sein)","bin"],["Ich glaube, dass er morgen ___. (kommen)","kommt"],["Morgen ___ ich nach Busan. (fahren)","fahre"],["Ich lerne Deutsch, weil ich in Berlin studieren ___. (wollen)","will"],["Wenn das Wetter schön ist, ___ wir spazieren. (gehen)","gehen"],["Ich weiß nicht, ob sie Zeit ___. (haben)","hat"]]}];
+{id:"k2",t:"접속법 2식 (Konjunktiv II)",rule:`<p>비현실·소망·공손한 부탁·조언에 씁니다.</p><table><tr><th></th><th>현재</th><th>과거</th></tr><tr><td>sein</td><td>ich wäre</td><td>ich wäre gewesen</td></tr><tr><td>haben</td><td>ich hätte</td><td>ich hätte gehabt</td></tr><tr><td>können</td><td>ich könnte</td><td>ich hätte … können</td></tr><tr><td>일반 동사</td><td>ich würde + 원형</td><td>hätte/wäre + 과거분사</td></tr></table><ul><li>비현실 조건: Wenn ich Zeit <b>hätte</b>, <b>würde</b> ich reisen.</li><li>과거 비현실: Wenn ich das gewusst <b>hätte</b>, <b>wäre</b> ich gekommen.</li><li>조언: Du <b>solltest</b> mehr schlafen. / 부탁: <b>Könnten</b> Sie …?</li></ul>`,
+it:[["Wenn ich mehr Zeit ___, würde ich öfter reisen. (haben)","hätte"],["Ich ___ gern Ärztin geworden. (sein)","wäre"],["___ Sie mir bitte kurz helfen? (können, 공손)","Könnten"],["An deiner Stelle ___ ich das nicht machen. (werden)","würde"],["Wenn ich das gewusst ___, wäre ich gekommen. (haben)","hätte"],["Es wäre schön, wenn du morgen kommen ___. (können)","könntest"],["Du ___ mehr Sport machen. (sollen, 조언)","solltest"],["Wenn er doch nur pünktlich ___! (sein)","wäre"]]},
+{id:"passiv",t:"수동태 (Passiv)",rule:`<p>행위자보다 행위가 중요할 때 씁니다: <b>werden + 과거분사</b>.</p><table><tr><th>시제</th><th>예문</th></tr><tr><td>현재</td><td>Das Haus <b>wird</b> renoviert.</td></tr><tr><td>과거</td><td>Das Haus <b>wurde</b> renoviert.</td></tr><tr><td>현재완료</td><td>Das Haus <b>ist</b> renoviert <b>worden</b>.</td></tr><tr><td>조동사</td><td>Das Haus <b>muss</b> renoviert <b>werden</b>.</td></tr></table><ul><li>행위자: von + 3격 (사람), durch + 4격 (수단)</li><li>상태수동: Die Tür <b>ist</b> geschlossen. (결과 상태)</li><li>수동태 완료형에서는 geworden이 아니라 <b>worden</b>!</li></ul>`,
+it:[["Das Rathaus ___ 1905 gebaut. (과거)","wurde"],["Hier ___ nicht geraucht. (현재)","wird"],["Die Briefe sind gestern verschickt ___. (완료)","worden"],["Der Antrag muss bis Freitag eingereicht ___.","werden"],["Die Fenster ___ jeden Tag geputzt. (현재)","werden"],["Der Täter ist von der Polizei festgenommen ___.","worden"],["Das Problem kann leicht ___ werden. (lösen)","gelöst"],["Die Ergebnisse ___ nächste Woche veröffentlicht. (현재형으로 미래)","werden"]]},
+{id:"relativ",t:"관계문 (Relativsätze)",rule:`<p>관계대명사의 <b>성·수</b>는 앞 명사에서, <b>격</b>은 관계문 안의 역할에서 정해집니다. 동사는 문장 끝.</p><table><tr><th></th><th>남성</th><th>여성</th><th>중성</th><th>복수</th></tr><tr><td>1격</td><td>der</td><td>die</td><td>das</td><td>die</td></tr><tr><td>4격</td><td>den</td><td>die</td><td>das</td><td>die</td></tr><tr><td>3격</td><td>dem</td><td>der</td><td>dem</td><td><b>denen</b></td></tr><tr><td>2격</td><td>dessen</td><td>deren</td><td>dessen</td><td>deren</td></tr></table><ul><li>전치사는 앞에: die Kollegen, <b>mit denen</b> ich arbeite</li><li>alles, etwas, nichts, das Beste 뒤 → <b>was</b> / 장소 → <b>wo</b></li></ul>`,
+it:[["Der Mann, ___ dort steht, ist mein Chef.","der"],["Die Frau, ___ ich geholfen habe, war sehr dankbar.","der"],["Das Buch, ___ ich gerade lese, ist spannend.","das"],["Die Kollegen, mit ___ ich arbeite, sind sehr nett.","denen"],["Mein Freund, ___ Auto kaputt ist, nimmt den Bus.","dessen"],["Die Stadt, in ___ ich wohne, ist sehr grün.","der"],["Das ist alles, ___ ich weiß.","was"],["Die Nachbarin, ___ Kinder ich betreue, ist Ärztin.","deren"]]},
+{id:"ndekl",t:"n-변화 명사 (n-Deklination)",rule:`<p>일부 <b>남성 명사</b>는 1격을 뺀 모든 격에서 <b>-(e)n</b>이 붙습니다.</p><ul><li>-e로 끝나는 사람·동물: der Kollege, Kunde, Junge, Löwe, Experte, Zeuge</li><li>외래어 -ent, -ant, -ist, -at, -oge: der Student, Präsident, Polizist, Soldat, Biologe</li><li>그 밖에: der Mensch, Herr, Nachbar, Bauer</li></ul><table><tr><td>1격</td><td>der Kollege</td></tr><tr><td>4격</td><td>den Kollege<b>n</b></td></tr><tr><td>3격</td><td>dem Kollege<b>n</b></td></tr><tr><td>2격</td><td>des Kollege<b>n</b></td></tr></table><p>특수: der Name → des Name<b>ns</b>, den Name<b>n</b></p>`,
+it:[["Ich habe gestern den ___ getroffen. (Nachbar)","Nachbarn"],["Wir sprechen gerade mit einem ___. (Kunde)","Kunden"],["Kennst du schon den neuen ___? (Kollege)","Kollegen"],["Der ___ kommt aus Polen. (Student)","Student"],["Das ist das Auto meines ___. (Nachbar)","Nachbarn"],["Ich kann mich an seinen ___ nicht erinnern. (Name)","Namen"],["Die Polizei sucht noch einen ___. (Zeuge)","Zeugen"],["Wir brauchen dringend einen ___. (Experte)","Experten"]]},
+{id:"praep",t:"전치사와 결합하는 동사 · da-/wo-",rule:`<p>많은 동사는 정해진 전치사와 짝을 이룹니다. 통째로 외우세요.</p><ul><li>warten <b>auf</b> + 4격, sich interessieren <b>für</b>, sprechen <b>über</b> + 4격, Angst haben <b>vor</b> + 3격, es geht <b>um</b>, sich erinnern <b>an</b> + 4격</li></ul><p>사물을 가리킬 때는 대명사 대신</p><ul><li>질문: <b>wo(r)</b> + 전치사 → Worauf wartest du? Woran denkst du?</li><li>대답·지시: <b>da(r)</b> + 전치사 → Ich warte darauf. Ich freue mich darauf, dich zu sehen.</li><li>모음으로 시작하는 전치사 앞에는 r: wo<b>r</b>über, da<b>r</b>an</li><li>사람이면: Auf wen wartest du? – Auf ihn.</li></ul>`,
+it:[["Ich warte schon lange ___ deine Antwort.","auf"],["Sie interessiert sich sehr ___ Politik.","für"],["Er hat Angst ___ der Prüfung.","vor"],["___ denkst du gerade? (an + was)","Woran"],["Ich freue mich schon sehr ___. (auf + das)","darauf"],["In dem Film geht es ___ die Zukunft der Menschheit.","um"],["___ hast du dich beschwert? (über + was)","Worüber"],["Ich kann mich gut ___ den Urlaub erinnern.","an"]]},
+{id:"konn",t:"짝을 이루는 접속사",rule:`<table><tr><th>형태</th><th>뜻</th></tr><tr><td>je + 비교급 …, desto/umso + 비교급 …</td><td>~할수록 더 ~</td></tr><tr><td>sowohl … als auch</td><td>~도 ~도</td></tr><tr><td>weder … noch</td><td>~도 ~도 아닌</td></tr><tr><td>nicht nur …, sondern auch</td><td>~뿐 아니라 ~도</td></tr><tr><td>zwar …, aber</td><td>~이긴 하지만</td></tr><tr><td>entweder … oder</td><td>~이거나 ~이거나</td></tr><tr><td>einerseits …, andererseits</td><td>한편으로는 … 다른 한편</td></tr></table><p>어순 주의: <b>Je</b> mehr ich lerne (동사 끝), <b>desto</b> besser <b>spreche</b> ich (desto+비교급 뒤에 바로 동사).</p>`,
+it:[["___ mehr ich lese, desto mehr verstehe ich.","Je"],["Ich habe weder Zeit ___ Geld.","noch"],["Sie spricht sowohl Deutsch ___ auch Spanisch.","als"],["Das Auto ist zwar alt, ___ es fährt noch gut.","aber"],["Er ist nicht nur intelligent, ___ auch fleißig.","sondern"],["___ du kommst mit, oder du bleibst hier.","Entweder"],["Je früher wir anfangen, ___ eher sind wir fertig.","desto|umso"],["Einerseits ist die Stadt laut, ___ ist sie sehr lebendig.","andererseits"]]},
+{id:"partizip",t:"형용사 어미와 분사 수식",rule:`<p>명사 앞 형용사·분사는 관사에 따라 어미가 붙습니다.</p><ul><li>정관사 뒤: 1격 단수 -e, 그 외 대부분 -en (der neu<b>e</b> Job, mit dem neu<b>en</b> Job)</li><li>부정관사 뒤: 관사에 어미가 없는 곳에서 형용사가 성을 표시 (ein neu<b>er</b> Job, ein neu<b>es</b> Auto)</li><li>무관사: 형용사가 정관사 어미를 대신 (mit freundlich<b>en</b> Grüßen, trotz schlecht<b>en</b> Wetters)</li></ul><p><b>분사 수식</b>은 관계문을 줄인 것입니다.</p><ul><li>현재분사(능동·진행): das <b>weinende</b> Kind = das Kind, das weint</li><li>과거분사(수동·완료): die <b>geschriebenen</b> Briefe = die Briefe, die geschrieben wurden</li></ul>`,
+it:[["Das ___ Kind schläft endlich. (weinen, 현재분사)","weinende"],["Die ___ Briefe liegen auf dem Tisch. (schreiben, 과거분사)","geschriebenen"],["Ich habe einen ___ Artikel gelesen. (interessant)","interessanten"],["Mit ___ Grüßen (freundlich)","freundlichen"],["Der aus München ___ Zug hat Verspätung. (kommen)","kommende"],["Das ist eine durchaus ___ Frage. (berechtigt)","berechtigte"],["Wir suchen eine ___ Wohnung. (möbliert)","möblierte"],["Trotz des ___ Wetters gingen wir spazieren. (schlecht)","schlechten"]]},
+{id:"k1",t:"접속법 1식 · 간접 화법",rule:`<p>뉴스·보고서에서 남의 말을 중립적으로 전할 때 씁니다. 어간 + 어미 (-e, -est, -e …).</p><table><tr><th></th><th>sein</th><th>haben</th><th>können</th><th>kommen</th></tr><tr><td>er/sie</td><td>sei</td><td>habe</td><td>könne</td><td>komme</td></tr></table><ul><li>Er sagt, er <b>sei</b> krank. / Sie sagt, sie <b>habe</b> keine Zeit.</li><li>과거: Er sagt, er <b>habe</b> nichts gesehen. / sie <b>sei</b> gekommen.</li><li>접속법 1식이 직설법과 같으면 (주로 복수) <b>접속법 2식</b>으로: Sie sagen, sie <b>hätten</b> keine Zeit.</li></ul>`,
+it:[["Er sagt, er ___ krank. (sein)","sei"],["Sie behauptet, sie ___ keine Zeit. (haben)","habe"],["Der Minister erklärte, man ___ das Problem lösen. (werden)","werde"],["Die Zeugin sagte, sie ___ nichts gesehen. (haben)","habe"],["Er meint, er ___ morgen nicht kommen. (können)","könne"],["Der Sprecher sagte, die Firma ___ neue Mitarbeiter. (suchen)","suche"],["Die Studenten sagen, sie ___ keine Zeit. (haben)","hätten"],["Sie berichtete, sie ___ gestern in Berlin gewesen. (sein)","sei"]]},
+{id:"nomen",t:"2격 전치사 · 명사화",rule:`<p>문어체 B2 글쓰기의 핵심입니다.</p><ul><li>2격 전치사: <b>wegen</b> (~때문에), <b>trotz</b> (~에도 불구하고), <b>während</b> (~동안), <b>aufgrund</b> (~로 인해), <b>innerhalb</b> (~이내에), <b>außerhalb</b>, <b>statt</b></li><li>명사화 (부문장 → 전치사구):<br>weil es regnet → <b>wegen des Regens</b><br>obwohl es kalt ist → <b>trotz der Kälte</b><br>nachdem er angekommen war → <b>nach seiner Ankunft</b><br>bevor der Kurs beginnt → <b>vor Beginn des Kurses</b><br>während wir essen → <b>während des Essens</b></li></ul>`,
+it:[["___ des schlechten Wetters fand das Fest statt. (~에도 불구하고)","Trotz"],["___ eines Streiks fallen heute viele Züge aus. (~로 인해)","Aufgrund|Wegen"],["___ der Sitzung bitte das Handy ausschalten. (~동안)","Während"],["Die Lieferung erfolgt ___ von drei Tagen. (~이내에)","innerhalb"],["Wegen ___ Krankheit konnte er nicht kommen. (sein)","seiner"],["weil es regnet → wegen des ___","Regens"],["nachdem er angekommen war → nach seiner ___","Ankunft"],["obwohl es kalt ist → trotz der ___","Kälte"]]}];
 
 const PLAN=[{k:"woerter",t:"단어 복습",m:15},{k:"hoeren",t:"듣기 · 받아쓰기",m:10},{k:"lesen",t:"읽기",m:10},{k:"grammatik",t:"문법",m:10},{k:"schreiben",t:"쓰기",m:8},{k:"sprechen",t:"말하기",m:7}];
 const VIEWS=["heute","woerter","hoeren","lesen","grammatik","schreiben","sprechen"];
@@ -492,6 +485,7 @@ const KEY="deutsch60-v1";
 const blank=()=>({v:1,upd:0,words:{},custom:[],npd:10,dir:"de",log:{},gram:{},read:{},journal:[]});
 let S=blank();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+function prune(){const ok=new Set(allW().map(w=>w[0]));for(const k in S.words)if(!ok.has(k))delete S.words[k]}
 const T=()=>S.log[dk()]||(S.log[dk()]={done:{},min:0,nw:0,bonus:0,dk:0,sh:0});
 let dbDoc=null,writing=false,dirty=false,saveT=null;
 function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,1500);kpis()}
@@ -553,7 +547,7 @@ if(inArtifact){
 refreshCaps();
 async function coach(task,text,out,btn){
   if(!sample||!text.trim())return;btn.disabled=true;out.hidden=false;out.textContent="Claude가 읽고 있어요…";
-  const p=`당신은 한국인 독일어 학습자(A1~A2 수준)를 가르치는 친절한 독일어 선생님입니다.\n과제: ${task}\n학습자가 쓴 독일어:\n"""\n${text}\n"""\n\n한국어로 답하세요. 마크다운 기호 없이 평문으로, 다음 순서로:\n1) 고친 문장 (독일어 전체)\n2) 틀린 점 설명 (가장 중요한 것 최대 4개, 각 한 줄)\n3) 더 자연스러운 표현 하나\n4) 잘한 점 한 줄`;
+  const p=`당신은 B1 자격증이 있고 B2를 준비하는 한국인 독일어 학습자를 가르치는 친절한 독일어 선생님입니다.\n과제: ${task}\n학습자가 쓴 독일어:\n"""\n${text}\n"""\n\n한국어로 답하세요. 마크다운 기호 없이 평문으로, 다음 순서로:\n1) 고친 글 (독일어 전체)\n2) 틀린 점 설명 (문법·어휘·문체에서 가장 중요한 것 최대 5개, 각 한 줄)\n3) B2 수준에 맞게 더 세련되게 바꿀 수 있는 표현 2개 (연결어, 명사화, 접속법 등)\n4) 괴테 B2 기준으로 본 짧은 평가와 잘한 점 한 줄`;
   try{const r=await sample(p,{onText:({text})=>{out.textContent=text}});out.textContent=r.text}
   catch(e){if(e&&e.code==="not_granted"){sample=null;refreshCaps()}out.textContent=e&&e.code==="rate_limited"?"잠시 후 다시 눌러 주세요.":"지금은 피드백을 받지 못했어요."}
   btn.disabled=false;
@@ -580,7 +574,7 @@ function streak(){let n=0;const d=new Date();for(let i=0;i<400;i++){const l=S.lo
 function kpis(){const t=S.log[dk()];$("#k-min").innerHTML=`${t?t.min:0}<em>/60</em>`;$("#k-due").textContent=dueToday()+Math.max(0,S.npd+(t?t.bonus:0)-(t?t.nw:0));$("#k-streak").textContent=streak()}
 function renderToday(){
   const t=T(),q=buildQueue(),nd=q.filter(w=>!S.words[w[0]]).length;
-  const info={woerter:`복습 ${q.length-nd}개 · 새 단어 ${nd}개`,hoeren:`받아쓰기 5문장 (오늘 ${t.dk}개 완료)`,lesen:`「${TEXTS[D%TEXTS.length].t}」 읽고 문제 3개`,grammatik:`${UNITS[D%UNITS.length].t} · 8문제`,schreiben:`번역 5문장 + 작문 「${PROMPTS[D%PROMPTS.length][0]}」`,sprechen:`쉐도잉 5문장 + 질문 하나에 대답하기`};
+  const info={woerter:`복습 ${q.length-nd}개 · 새 단어 ${nd}개`,hoeren:`받아쓰기 5문장 (오늘 ${t.dk}개 완료)`,lesen:`「${TEXTS[D%TEXTS.length].t}」 읽고 문제 3개`,grammatik:`${UNITS[D%UNITS.length].t} · 8문제`,schreiben:`번역 5문장 + 작문 「${PROMPTS[D%PROMPTS.length][0]}」`,sprechen:`쉐도잉 5문장 + 토론 질문에 90초 대답`};
   const next=PLAN.find(p=>!t.done[p.k]);let at=0;
   const d=new Date();$("#today-sub").textContent=`${d.getMonth()+1}월 ${d.getDate()}일 · 위에서부터 차례로 하면 정확히 60분입니다.`;
   $("#plan").innerHTML=PLAN.map(p=>{const s=at;at+=p.m;const done=t.done[p.k],cur=run&&run.k===p.k;
@@ -702,7 +696,7 @@ function renderGr(){
 }
 function grCheck(){
   const u=UNITS[grI];let ok=0;
-  document.querySelectorAll("#gr .item").forEach((el,i)=>{const v=toks(el.querySelector("input").value).join(" "),ans=u.it[i][1],good=v===toks(ans).join(" ");if(good)ok++;el.classList.toggle("right",good);el.classList.toggle("wrong",!good);el.querySelector(".fb").innerHTML=good?"":`정답: <b>${esc(ans)}</b> → ${esc(u.it[i][0].replace("___",ans))}`});
+  document.querySelectorAll("#gr .item").forEach((el,i)=>{const v=toks(el.querySelector("input").value).join(" "),ans=u.it[i][1],good=ans.split("|").some(x=>v===toks(x).join(" "));if(good)ok++;el.classList.toggle("right",good);el.classList.toggle("wrong",!good);el.querySelector(".fb").innerHTML=good?"":`정답: <b>${esc(ans.split("|").join(" / "))}</b> → ${esc(u.it[i][0].replace("___",ans.split("|")[0]))}`});
   S.gram[u.id]=Math.max(S.gram[u.id]||0,ok);save();
   $("#gr-res").textContent=`8문제 중 ${ok}개 정답.${ok>=7?" 완료! 다음 단원으로 넘어가도 좋아요.":" 설명을 한 번 더 읽고 다시 풀어 보세요."}`;
 }
@@ -741,7 +735,7 @@ function renderQa(){
   const q=QUESTIONS[qaI];
   $("#qa").innerHTML=`<div class="row" style="justify-content:space-between"><span class="chip">오늘의 질문</span><button data-act="qanext" style="min-height:36px;padding:4px 12px;font-size:14px">다른 질문</button></div>
   <h3 style="margin-top:10px;font-size:30px">${esc(q[0])}</h3><p class="mut">${esc(q[1])}</p>
-  <div class="row"><button class="spk" data-act="qaplay">질문 듣기</button><button class="pri" data-act="qago" id="qa-go">45초 대답 시작</button><button class="mic" data-act="qarec">말하기 녹음</button></div>
+  <div class="row"><button class="spk" data-act="qaplay">질문 듣기</button><button class="pri" data-act="qago" id="qa-go">90초 대답 시작</button><button class="mic" data-act="qarec">말하기 녹음</button></div>
   <p id="qa-clock" class="small"></p>
   <label for="qa-in" class="small mut">말한 내용 (녹음하면 자동으로 채워지고, 직접 적어도 됩니다)</label><textarea id="qa-in" style="min-height:100px"></textarea>
   <div class="row"><button class="coach" data-act="qacoach">Claude 피드백</button><button data-act="qamodel">예시 답안 보기</button></div>
@@ -756,7 +750,7 @@ function show(){
   document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   R[v]();
 }
-function renderAll(){VQ=null;show();kpis()}
+function renderAll(){prune();VQ=null;show();kpis()}
 addEventListener("hashchange",show);
 
 const A={
@@ -784,7 +778,7 @@ const A={
   shrec:b=>{const s=LISTEN[(D*5+23+shPos)%LISTEN.length][0];mic(b,t=>{$("#sh-said").textContent="인식: "+t;const r=compare(s,t);$("#sh-res").innerHTML=`<div class="res ${r.pct>=75?"good":"bad"}"><div class="say">${r.html}</div><div class="small mut">발음 일치도 ${r.pct}% · 빨간 단어를 천천히 다시 말해 보세요</div></div>`})},
   shdone:()=>{T().sh++;shPos++;save();renderSh()},
   qaplay:()=>say(QUESTIONS[qaI][0]),qanext:()=>{qaI=(qaI+1)%QUESTIONS.length;clearInterval(qaTimer);renderQa()},
-  qago:()=>{clearInterval(qaTimer);let s=45;const c=$("#qa-clock");c.textContent=`남은 시간 ${s}초 · 독일어로 소리 내어 대답하세요`;qaTimer=setInterval(()=>{s--;c.textContent=s>0?`남은 시간 ${s}초`:"끝! 예시 답안과 비교해 보세요.";if(s<=0)clearInterval(qaTimer)},1000)},
+  qago:()=>{clearInterval(qaTimer);let s=90;const c=$("#qa-clock");c.textContent=`남은 시간 ${s}초 · 독일어로 소리 내어 대답하세요`;qaTimer=setInterval(()=>{s--;c.textContent=s>0?`남은 시간 ${s}초`:"끝! 예시 답안과 비교해 보세요.";if(s<=0)clearInterval(qaTimer)},1000)},
   qarec:b=>mic(b,t=>{$("#qa-in").value=t}),
   qamodel:()=>{const q=QUESTIONS[qaI];$("#qa-model").innerHTML=`<div class="res good"><div>${esc(q[2])}</div><button class="spk" data-act="qamsay" style="margin-top:8px">예시 답안 듣기</button></div>`},
   qamsay:()=>say(QUESTIONS[qaI][2]),
@@ -807,6 +801,7 @@ $("#npd").addEventListener("change",e=>{S.npd=+e.target.value;save();VQ=null;ren
 $("#addw").addEventListener("submit",e=>{e.preventDefault();const de=$("#aw-de").value.trim(),ko=$("#aw-ko").value.trim();if(!de||!ko)return;if(allW().some(w=>w[0]===de)){$("#aw-de").setCustomValidity("이미 있는 단어예요");$("#aw-de").reportValidity();$("#aw-de").setCustomValidity("");return}S.custom.unshift([de,ko,$("#aw-ex").value.trim(),$("#aw-exko").value.trim()]);e.target.reset();save();VQ=null;renderCard();renderStats()});
 $("#keys").innerHTML=["ä","ö","ü","ß","Ä","Ö","Ü"].map(k=>`<button data-act="key" type="button">${k}</button>`).join("");
 if(synthOK)speechSynthesis.onvoiceschanged=()=>{};
+prune();
 show();
 }
 </script>
