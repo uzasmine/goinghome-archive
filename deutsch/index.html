@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>독일어 하루 60분</title>
-<meta name="claude:search" content="A daily one-hour German study app for Korean speakers at upper-intermediate (B2) level. Vocabulary cards come back on a spaced-repetition schedule based on the Ebbinghaus forgetting curve, and there are drills for listening dictation, reading, grammar, writing and speaking. A timetable splits the hour into blocks with a timer, and the app tracks progress. It works like a flashcard app combined with a language course.">
+<meta name="claude:search" content="A daily one-hour German study app for Korean speakers at upper-intermediate (B2) level. Vocabulary cards come back on a spaced-repetition schedule based on the Ebbinghaus forgetting curve, and there are drills for listening dictation, reading, grammar, writing and speaking. A timetable splits the hour into blocks with a timer, and the app tracks progress. Friends can swap progress codes to compare streaks and weekly minutes on a friend leaderboard. It works like a flashcard app combined with a language course.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE: 말랑하고 귀여운 문구점 감성, 그래도 공부는 꾸준하고 진지하게
@@ -190,6 +190,23 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}table.list td:last-child{text-align:start}}
 @media(prefers-reduced-motion:no-preference){.view.on{animation:up .25s ease}@keyframes up{from{opacity:0;transform:translateY(6px)}}.pc.now .ill svg{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}}
+/* friend board */
+.board{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:28px 52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px}
+.fr.me{box-shadow:inset 0 0 0 2px var(--yel)}
+.fr .rk{font-weight:800;font-size:18px;color:var(--mut);text-align:center}
+.fr .av{width:52px;height:52px;border:0;padding:0;background:none;min-height:0;border-radius:50%}
+.fr .av svg{width:100%;height:100%;display:block}
+.fr .nm{font-weight:800;font-size:17px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fr .st{font-size:13px;color:var(--mut)}
+.fr .st b{color:var(--ink)}
+.fr .wk{display:flex;gap:3px;align-items:flex-end;height:34px;margin-top:4px}
+.fr .wk i{width:9px;border-radius:99px;background:var(--sky);min-height:4px}
+.fr .wk i:last-child{background:var(--yel)}
+.fr .x{min-height:34px;padding:4px 12px;font-size:13px}
+.fr .old{color:var(--bad)}
+@media(max-width:480px){.fr{grid-template-columns:44px minmax(0,1fr) auto;padding:12px}.fr .rk{display:none}.fr .av{width:44px;height:44px}}
+.bform{display:grid;gap:8px;margin-top:12px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <div class="appbar"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="var(--blue)"/><circle cx="20" cy="21" r="13" fill="var(--yel)"/><path d="M13.5 19q2 2 4 0M22.5 19q2 2 4 0M14.5 24.5q5.5 5 11 0" fill="none" stroke="#2a2d3a" stroke-width="2" stroke-linecap="round"/></svg><b id="ab-title">Deutsch, jeden Tag</b><span class="chip" id="ab-min">오늘 <i>0</i>분</span><span class="chip" id="ab-streak"><i>0</i>일 연속</span><button id="install" hidden>앱 설치</button></div>
@@ -209,6 +226,20 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
   <h2>오늘의 60분</h2>
   <p class="sub" id="today-sub"></p>
   <ol class="plan" id="plan"></ol>
+  <section class="sec" id="board-sec">
+    <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><h2 style="font-size:clamp(24px,3.4vw,32px)">친구 보드</h2><p class="small mut" style="margin:4px 0 0">이번 주 공부 시간 순서예요. 기록 코드를 주고받으면 서로의 기록이 여기에 떠요.</p></div></div>
+    <div class="board" id="board"></div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="panel"><h3>내 기록 보내기</h3>
+        <p class="small mut">이름을 정하고 버튼을 누르면 내 기록 코드가 담긴 메시지가 복사돼요. 카톡으로 친구에게 붙여 넣어 보내세요. 공부한 뒤에 다시 보내면 최신 기록으로 바뀌어요.</p>
+        <div class="row"><input id="b-name" maxlength="12" placeholder="내 이름 (예: 미나)" style="flex:1 1 160px"><button class="pri" data-act="bsend">기록 보내기</button></div>
+        <textarea id="b-out" readonly hidden style="min-height:90px;margin-top:10px"></textarea><p class="small" id="b-msg" style="margin-top:8px"></p></div>
+      <div class="panel"><h3>친구 기록 추가</h3>
+        <p class="small mut">친구가 보낸 메시지를 통째로 붙여 넣으세요. 같은 친구의 새 코드를 넣으면 기록이 업데이트돼요.</p>
+        <textarea id="b-in" style="min-height:90px" placeholder="DJT1: 로 시작하는 코드가 들어 있는 메시지"></textarea>
+        <div class="row" style="margin-top:8px"><button class="pri" data-act="badd">보드에 추가</button><span class="small" id="b-addmsg"></span></div></div>
+    </div>
+  </section>
   <div class="grid2 sec">
     <div>
       <h3>오늘의 버블</h3>
@@ -540,7 +571,7 @@ const art=w=>{const m=/^(der|die|das) (.+)$/.exec(w);return m?`<span class="g-${
 
 /* ---------- STATE ---------- */
 const KEY="deutsch60-v1";
-const blank=()=>({v:1,upd:0,words:{},custom:[],npd:10,dir:"de",log:{},gram:{},read:{},journal:[]});
+const blank=()=>({v:1,upd:0,words:{},custom:[],npd:10,dir:"de",log:{},gram:{},read:{},journal:[],me:{id:"",name:"",av:0},friends:[]});
 let S=blank();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
 function prune(){const ok=new Set(allW().map(w=>w[0]));for(const k in S.words)if(!ok.has(k))delete S.words[k]}
@@ -666,7 +697,44 @@ function renderToday(){
   const days=[];const dd=new Date();dd.setDate(dd.getDate()-13);
   for(let i=0;i<14;i++){const l=S.log[dk(dd)];days.push([dd.getDate(),l?l.min:0,i===13]);dd.setDate(dd.getDate()+1)}
   $("#week").innerHTML=days.map(([n,m,td])=>`<div class="${td?"today":""}" title="${m}분"><span>${m||""}</span><i style="height:${Math.min(100,m/60*100)}%"></i>${n}</div>`).join("");
+  renderBoard();
   kpis();
+}
+
+
+/* ---------- FRIEND BOARD ---------- */
+const AVC=["var(--yel)","var(--sky)","var(--pink)","#bfe3c9","#d9c8f5"];
+const AVM=["smile","closed","wink","smile","closed"];
+function meId(){if(!S.me||typeof S.me!=="object")S.me={id:"",name:"",av:0};if(!S.me.id){S.me.id=Math.random().toString(36).slice(2,10);save()}return S.me.id}
+function myStats(){const w=[],d=new Date();d.setDate(d.getDate()-6);for(let i=0;i<7;i++){const l=S.log[dk(d)];w.push(l?l.min:0);d.setDate(d.getDate()+1)}
+  let l=0,m=0;for(const k in S.words){l++;if(S.words[k].s>=6)m++}
+  return{v:1,i:meId(),n:S.me.name||"나",a:S.me.av|0,s:streak(),w,t:w[6],l,m,ts:Date.now()}}
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+function b64d(c){c=c.replace(/-/g,"+").replace(/_/g,"/");while(c.length%4)c+="=";return JSON.parse(decodeURIComponent(escape(atob(c))))}
+const num=(x,max)=>{x=Math.round(+x);return Number.isFinite(x)?Math.max(0,Math.min(max,x)):0};
+function cleanFriend(o){if(!o||typeof o!=="object"||!/^[a-z0-9]{4,12}$/.test(String(o.i)))return null;
+  const w=Array.isArray(o.w)?o.w.slice(0,7).map(x=>num(x,1440)):[];while(w.length<7)w.unshift(0);
+  return{id:String(o.i),name:String(o.n||"친구").slice(0,12),av:num(o.a,AVC.length-1),streak:num(o.s,9999),wk:w,learned:num(o.l,99999),mastered:num(o.m,99999),ts:num(o.ts,Date.now()+864e5)}}
+function addCodes(text){const ms=[...String(text).matchAll(/DJT1:([A-Za-z0-9_-]{10,})/g)];let n=0,bad=0;
+  for(const mm of ms){let f=null;try{f=cleanFriend(b64d(mm[1]))}catch(e){}if(!f){bad++;continue}if(f.id===meId())continue;
+    if(!Array.isArray(S.friends))S.friends=[];const i=S.friends.findIndex(x=>x.id===f.id);
+    if(i<0){if(S.friends.length>=30){bad++;continue}S.friends.push(f);n++}else if(f.ts>=S.friends[i].ts){S.friends[i]=f;n++}}
+  if(n)save();return{n,bad,found:ms.length}}
+function ago(ts){const h=(Date.now()-ts)/36e5;return h<1?"방금 전":h<24?`${Math.floor(h)}시간 전`:`${Math.floor(h/24)}일 전`}
+function renderBoard(){
+  const me=myStats(),rows=[{me:1,id:me.i,name:me.n,av:me.a,streak:me.s,wk:me.w,learned:me.l,mastered:me.m,ts:me.ts}].concat(Array.isArray(S.friends)?S.friends:[]);
+  // 친구가 보낸 지 며칠 지난 기록은 그날까지의 7일이므로, 오늘 기준으로 밀어서 이번 주 합계를 계산
+  const shift=r=>{if(r.me)return r.wk;const d=Math.max(0,Math.floor((new Date().setHours(0,0,0,0)-new Date(r.ts).setHours(0,0,0,0))/864e5));return d>=7?[0,0,0,0,0,0,0]:r.wk.slice(d).concat(new Array(d).fill(0))};
+  rows.forEach(r=>{r.cur=shift(r);r.sum=r.cur.reduce((a,b)=>a+b,0)});rows.sort((a,b)=>b.sum-a.sum||b.streak-a.streak);
+  const mx=Math.max(30,...rows.flatMap(r=>r.cur));
+  $("#board").innerHTML=rows.map((r,i)=>`<div class="fr ${r.me?"me":""}"><span class="rk">${i+1}</span>
+    ${r.me?`<button class="av" data-act="bav" title="눌러서 얼굴 색 바꾸기" aria-label="내 아바타 색 바꾸기">`:`<span class="av">`}<svg viewBox="0 0 52 52">${face(26,26,24,AVC[r.av]||AVC[0],AVM[r.av]||"smile")}</svg>${r.me?"</button>":"</span>"}
+    <div><div class="nm">${esc(r.name)}${r.me?`<span class="chip ok">나</span>`:""}</div>
+    <div class="st"><b>${r.streak}일</b> 연속 · 이번 주 <b>${r.sum}분</b> · 단어 ${r.learned}개${r.me?"":` · <span class="${Date.now()-r.ts>2*864e5?"old":""}">${ago(r.ts)} 기록</span>`}</div>
+    <div class="wk" aria-hidden="true">${r.cur.map(m=>`<i style="height:${Math.max(12,m/mx*100)}%"></i>`).join("")}</div></div>
+    ${r.me?"":`<button class="x" data-act="bdel" data-id="${esc(r.id)}" aria-label="${esc(r.name)} 삭제">삭제</button>`}</div>`).join("")+
+    (rows.length===1?`<p class="small mut" style="text-align:center;margin:6px 0 0">아직 친구가 없어요. 아래에서 내 기록을 보내고, 친구 코드를 받아 추가해 보세요.</p>`:"");
+  const ni=$("#b-name");if(document.activeElement!==ni)ni.value=S.me&&S.me.name||"";
 }
 
 /* ---------- VOCAB ---------- */
@@ -827,6 +895,7 @@ function renderQa(){
 const R={heute:renderToday,woerter:()=>{VQ=null;shown=false;renderDir();renderCard();renderStats();drawCurve()},hoeren:renderDk,lesen:renderRd,grammatik:renderGr,schreiben:()=>{renderTr();renderWr()},sprechen:()=>{renderSh();renderQa()}};
 const TITLES={woerter:"단어",hoeren:"듣기",lesen:"읽기",grammatik:"문법",schreiben:"쓰기",sprechen:"말하기"};let lastV=null;
 function show(){
+  if(location.hash.startsWith("#add=")){const r=addCodes("DJT1:"+location.hash.slice(5));history.replaceState(null,"",location.pathname+"#heute");setTimeout(()=>{const m=$("#b-addmsg");if(m)m.textContent=r.n?"친구 기록을 보드에 추가했어요.":"";$("#board-sec").scrollIntoView()},50)}
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"heute";document.body.dataset.v=v;
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
   document.querySelectorAll(".tabbar a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -837,6 +906,16 @@ function renderAll(){prune();VQ=null;show();kpis()}
 addEventListener("hashchange",show);
 
 const A={
+  bav:()=>{S.me.av=((S.me.av|0)+1)%AVC.length;save();renderBoard()},
+  bdel:b=>{S.friends=(S.friends||[]).filter(f=>f.id!==b.dataset.id);save();renderBoard()},
+  badd:()=>{const r=addCodes($("#b-in").value);$("#b-addmsg").textContent=!r.found?"메시지에서 기록 코드를 찾지 못했어요.":r.n?`${r.n}명의 기록을 보드에 반영했어요.`:r.bad?"코드가 잘렸거나 올바르지 않아요. 메시지를 통째로 다시 붙여 넣어 보세요.":"이미 최신 기록이에요.";if(r.n){$("#b-in").value="";renderBoard()}},
+  bsend:async()=>{const nm=$("#b-name").value.trim();if(!nm){$("#b-msg").textContent="먼저 이름을 적어 주세요.";$("#b-name").focus();return}
+    S.me.name=nm.slice(0,12);save();const st=myStats(),code="DJT1:"+b64e(st);
+    const web=!inArtifact&&/^https?:$/.test(location.protocol)?location.origin+location.pathname:"";
+    const msg=`독일어 하루 60분 · ${st.n}\n${st.s}일 연속, 이번 주 ${st.w.reduce((a,b)=>a+b,0)}분 공부했어요!\n${web?web+"#add="+code.slice(5)+"\n":""}내 기록 코드 → ${code}`;
+    const out=$("#b-out");out.value=msg;out.hidden=false;renderBoard();
+    if(web&&navigator.share){try{await navigator.share({text:msg});$("#b-msg").textContent="공유했어요.";return}catch(e){if(e&&e.name==="AbortError")return}}
+    try{await navigator.clipboard.writeText(msg);$("#b-msg").textContent="복사했어요! 카톡에 붙여 넣어 친구에게 보내세요."}catch(e){out.select();$("#b-msg").textContent="위 상자의 글을 길게 눌러 복사해 주세요."}},
   start:b=>startBlock(b.dataset.k),go:b=>{location.hash=b.dataset.k},
   mark:b=>{const t=T(),p=PLAN.find(x=>x.k===b.dataset.k);if(!t.done[p.k]){t.done[p.k]=true;t.min+=p.m;save()}renderToday()},
   pause:()=>{if(!run)return;if(run.paused){run.t0=Date.now();run.paused=false}else{run.acc+=Date.now()-run.t0;run.paused=true}tick()},
@@ -878,7 +957,7 @@ document.addEventListener("focusin",e=>{if(isField(e.target))document.body.class
 document.addEventListener("focusout",()=>setTimeout(()=>{if(!isField(document.activeElement))document.body.classList.remove("typing")},120));
 document.addEventListener("pointerdown",e=>{if(e.target.closest(".keys"))e.preventDefault()});
 document.addEventListener("focusin",e=>{if(e.target.matches("input:not([type=radio]),textarea"))lastField=e.target});
-document.addEventListener("input",e=>{if(e.target.id==="wr-in"){wrCount();try{localStorage.setItem("deutsch60-draft-"+wrI,e.target.value)}catch(x){}}if(e.target.id==="wsearch")renderList()});
+document.addEventListener("input",e=>{if(e.target.id==="wr-in"){wrCount();try{localStorage.setItem("deutsch60-draft-"+wrI,e.target.value)}catch(x){}}if(e.target.id==="wsearch")renderList();if(e.target.id==="b-name"){S.me.name=e.target.value.trim().slice(0,12);save();clearTimeout(window._bn);window._bn=setTimeout(renderBoard,400)}});
 document.addEventListener("keydown",e=>{
   if(!$("#v-woerter").classList.contains("on")||e.target.matches("input,textarea,select"))return;
   if(e.key===" "&&!shown&&vq().length){e.preventDefault();A.reveal()}
